@@ -71,7 +71,7 @@
 }
 
 :root {
-  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif;
   --font-family-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --code-color: var(--c-text-1);
   --code-bg: #e5e5e5;
@@ -79,7 +79,7 @@
   --code-block-color: #f8f8f2;
   --code-line-height: 1.65;
   --code-font-size: 14.5px;
-  --radius: 4px;
+  --radius: 6px;
 }
 
 .dark {
@@ -117,10 +117,10 @@
 
 :root {
   --shadow-1: 0 1px 2px rgba(0, 0, 0, .05);
-  --shadow-2: 0 3px 10px rgba(0, 0, 0, .08);
-  --shadow-3: 0 10px 24px rgba(0, 0, 0, .12);
-  --shadow-4: 0 14px 36px rgba(0, 0, 0, .15);
-  --shadow-5: 0 18px 48px rgba(0, 0, 0, .2);
+  --shadow-2: 0 2px 8px rgba(0, 0, 0, .08);
+  --shadow-3: 0 2px 8px rgba(0, 0, 0, .08);
+  --shadow-4: 0 2px 8px rgba(0, 0, 0, .08);
+  --shadow-5: 0 2px 8px rgba(0, 0, 0, .08);
 }
 
 :root {
@@ -295,9 +295,7 @@ footer {
   width: 100%;
   max-width: none;
   padding-inline: 0;
-  background-color: var(--c-bg-elv);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: var(--c-bg);
   border-bottom: 1px solid var(--c-divider);
 }
 

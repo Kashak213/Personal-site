@@ -75,35 +75,30 @@
     }
 
     .category-bar {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      padding: 5px;
-      margin: 24px 0 30px;
-      background: var(--c-bg-alt);
-      border: 1px solid var(--c-divider);
-      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 20px;
+      margin: 24px 0 28px;
+      border-bottom: 1px solid var(--c-divider);
     }
 
     .category-btn {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 3px;
+      gap: 2px;
       text-align: left;
-      padding: 11px 14px;
-      border-radius: 5px;
-      border: 1px solid transparent;
+      padding: 10px 2px 12px;
+      margin-bottom: -1px;
+      border: none;
+      border-bottom: 2px solid transparent;
       background: transparent;
       color: var(--c-text-2);
       cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
     .category-btn .tab-title {
-      display: flex;
-      align-items: center;
-      gap: 7px;
       font-family: var(--font-family-mono), monospace;
       font-size: 13px;
       font-weight: 600;
@@ -111,45 +106,30 @@
     }
 
     .category-btn .tab-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--c-text-3);
-      opacity: 0.45;
-      flex-shrink: 0;
+      display: none;
     }
 
     .category-btn .tab-sub {
       font-size: 12px;
       color: var(--c-text-3);
-      padding-left: 14px;
     }
 
     .category-btn:hover:not(.active) {
-      background: var(--c-bg);
-      border-color: var(--c-divider);
       color: var(--c-text-1);
+      border-bottom-color: var(--c-border);
     }
 
     .category-btn.active {
-      background: var(--c-brand-1);
-      border-color: var(--c-brand-1);
-      color: var(--c-on-brand);
-      box-shadow: var(--shadow-1);
+      border-bottom-color: var(--c-brand-1);
+      color: var(--c-brand-1);
     }
 
     .category-btn.active .tab-title {
       font-weight: 700;
     }
 
-    .category-btn.active .tab-dot {
-      background: var(--c-on-brand);
-      opacity: 1;
-    }
-
     .category-btn.active .tab-sub {
-      color: var(--c-on-brand);
-      opacity: 0.85;
+      color: var(--c-text-2);
     }
 
     @media (max-width: 560px) {
