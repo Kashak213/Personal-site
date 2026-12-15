@@ -264,14 +264,153 @@
       }
     }
 
-    .things > .map:nth-child(3):last-child {
-      grid-column: 1 / -1;
-      aspect-ratio: 16 / 5;
+    /* Homelab Rack Status Card */
+    a.rack-card {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--c-text-1);
+      font-family: var(--font-family-mono), monospace;
+    }
+
+    a.rack-card:hover {
+      color: var(--c-text-1);
+      text-decoration: none;
+    }
+
+    .rack-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--c-divider);
+    }
+
+    .rack-host {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--c-text-1);
+    }
+
+    .rack-meta {
+      font-size: 11px;
+      color: var(--c-text-3);
+    }
+
+    .rack-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .rack-row {
+      display: grid;
+      grid-template-columns: 8px 1fr auto;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .rack-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--c-green-2);
+      position: relative;
+    }
+
+    .rack-dot.live::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: var(--c-green-2);
+      opacity: 0;
+      animation: rack-pulse 3.2s ease-out infinite;
+    }
+
+    .rack-row:nth-child(2) .rack-dot.live::after { animation-delay: 0.5s; }
+    .rack-row:nth-child(3) .rack-dot.live::after { animation-delay: 1.0s; }
+    .rack-row:nth-child(4) .rack-dot.live::after { animation-delay: 1.5s; }
+    .rack-row:nth-child(5) .rack-dot.live::after { animation-delay: 2.0s; }
+
+    .rack-dot.queued {
+      background: var(--c-amber-1);
+      opacity: 0.75;
+    }
+
+    @keyframes rack-pulse {
+      0% { transform: scale(0.7); opacity: 0.45; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .rack-svc {
+      color: var(--c-text-1);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rack-svc span {
+      color: var(--c-text-3);
+      font-weight: 400;
+      margin-left: 6px;
+    }
+
+    .rack-state {
+      font-size: 11px;
+      color: var(--c-green-1);
+      white-space: nowrap;
+    }
+
+    .rack-row.is-queued .rack-svc {
+      color: var(--c-text-2);
+    }
+
+    .rack-row.is-queued .rack-state {
+      color: var(--c-amber-1);
+    }
+
+    .rack-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--c-divider);
+      font-size: 11px;
+      color: var(--c-text-3);
+    }
+
+    .rack-link {
+      color: var(--c-text-2);
+      transition: color 0.15s ease;
+    }
+
+    a.rack-card:hover .rack-link {
+      color: var(--c-brand-1);
     }
 
     @media (max-width: 768px) {
-      .things > .map:nth-child(3):last-child {
-        aspect-ratio: 8 / 5;
+      a.rack-card {
+        padding: 13px 16px;
       }
     }
 
@@ -549,6 +688,53 @@
       </div>
       <div class="map-label">I am here</div>
     </div>
+
+    <!-- Homelab Rack Status Card -->
+    <a class="rack-card" href="homelab.html" title="Read the full homelab write-up">
+      <div class="rack-header">
+        <span class="rack-host">
+          <span class="rack-dot live" aria-hidden="true"></span>
+          optiplex-5070
+        </span>
+        <span class="rack-meta">ubuntu · docker</span>
+      </div>
+      <ul class="rack-list">
+        <li class="rack-row">
+          <span class="rack-dot live" aria-hidden="true"></span>
+          <span class="rack-svc">frigate-nvr<span>iGPU</span></span>
+          <span class="rack-state">~12ms</span>
+        </li>
+        <li class="rack-row">
+          <span class="rack-dot live" aria-hidden="true"></span>
+          <span class="rack-svc">home-assistant<span>smart home</span></span>
+          <span class="rack-state">up</span>
+        </li>
+        <li class="rack-row">
+          <span class="rack-dot live" aria-hidden="true"></span>
+          <span class="rack-svc">navidrome<span>music</span></span>
+          <span class="rack-state">up</span>
+        </li>
+        <li class="rack-row">
+          <span class="rack-dot live" aria-hidden="true"></span>
+          <span class="rack-svc">pi-hole<span>dns</span></span>
+          <span class="rack-state">up</span>
+        </li>
+        <li class="rack-row">
+          <span class="rack-dot live" aria-hidden="true"></span>
+          <span class="rack-svc">mosquitto<span>mqtt</span></span>
+          <span class="rack-state">up</span>
+        </li>
+        <li class="rack-row is-queued">
+          <span class="rack-dot queued" aria-hidden="true"></span>
+          <span class="rack-svc">local-ai<span>inference</span></span>
+          <span class="rack-state">queued</span>
+        </li>
+      </ul>
+      <div class="rack-footer">
+        <span>ram 3.1/8G · vpn-only</span>
+        <span class="rack-link">homelab ↗</span>
+      </div>
+    </a>
   </div>
 </section>
 
