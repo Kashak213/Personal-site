@@ -164,6 +164,15 @@
       color: var(--c-text-3);
     }
 
+    .todo-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--c-divider);
+      font-family: var(--font-family-mono), monospace;
+      font-size: 11px;
+      color: var(--c-text-3);
+    }
+
     .map {
       position: relative;
       user-select: none;
@@ -622,7 +631,7 @@
     <div class="todo-card">
       <div class="todo-header">
         <h3>What I'm Up To</h3>
-        <span class="todo-count">3/5 done</span>
+        <span class="todo-count">5/5 done</span>
       </div>
       <ul class="todo-list">
         <li class="todo-item done">
@@ -637,15 +646,16 @@
           <span class="todo-box" aria-hidden="true"></span>
           <span>Design chip for GlobalFoundries Next Generation Engineers</span>
         </li>
-        <li class="todo-item">
+        <li class="todo-item done">
           <span class="todo-box" aria-hidden="true"></span>
           <span>Finalize fire detection drone AI and proceed to hardware design</span>
         </li>
-        <li class="todo-item">
+        <li class="todo-item done">
           <span class="todo-box" aria-hidden="true"></span>
           <span>Self-host local AI</span>
         </li>
       </ul>
+      <div class="todo-footer">new list coming soon</div>
     </div>
 
     <!-- Static Tri-City (Schenectady, Albany, Troy) Map — Zoom 10 so only the general Capital Region is shown -->
