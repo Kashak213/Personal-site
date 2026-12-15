@@ -264,67 +264,15 @@
       }
     }
 
-    /* Static World Map ("where I wish I could be") */
-    .world-map-square {
-      position: absolute;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      left: 0;
-      top: 50%;
-      transform: translateY(-47%);
+    .things > .map:nth-child(3):last-child {
+      grid-column: 1 / -1;
+      aspect-ratio: 16 / 5;
     }
 
-    .world-tiles {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(4, 1fr);
-      pointer-events: none;
-    }
-
-    .world-tiles span {
-      display: block;
-      width: 100%;
-      height: 100%;
-      background-color: var(--c-bg-alt);
-      background-image: var(--light);
-      background-size: 100% 100%;
-    }
-
-    html.dark .world-tiles span {
-      background-image: var(--dark);
-    }
-
-    .wish-pin {
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      transform: translate(-50%, -50%);
-      z-index: 4;
-      cursor: pointer;
-    }
-
-    .wish-pin::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      background: #d5393e;
-      border: 1.5px solid #ffffff;
-      transition: background-color 0.15s ease;
-    }
-
-    html.dark .wish-pin::before {
-      border-color: #121212;
-    }
-
-    .wish-pin:hover::before {
-      background: var(--c-brand-1);
+    @media (max-width: 768px) {
+      .things > .map:nth-child(3):last-child {
+        aspect-ratio: 8 / 5;
+      }
     }
 
     .tools {
@@ -535,7 +483,7 @@
     <div class="todo-card">
       <div class="todo-header">
         <h3>What I'm Up To</h3>
-        <span class="todo-count">3/6 done</span>
+        <span class="todo-count">3/5 done</span>
       </div>
       <ul class="todo-list">
         <li class="todo-item done">
@@ -557,10 +505,6 @@
         <li class="todo-item">
           <span class="todo-box" aria-hidden="true"></span>
           <span>Self-host local AI</span>
-        </li>
-        <li class="todo-item">
-          <span class="todo-box" aria-hidden="true"></span>
-          <span>Visit all 6 pins on the map below</span>
         </li>
       </ul>
     </div>
@@ -604,42 +548,6 @@
         <div class="dot"></div>
       </div>
       <div class="map-label">I am here</div>
-    </div>
-
-    <!-- Static World Map — "where I wish I could be" -->
-    <div class="map">
-      <div class="world-map-square">
-        <div class="world-tiles">
-          <span style="--dark: url('assets/maps/dark_all/2/0_0.png'); --light: url('assets/maps/light_all/2/0_0.png')"></span>
-          <span style="--dark: url('assets/maps/dark_all/2/1_0.png'); --light: url('assets/maps/light_all/2/1_0.png')"></span>
-          <span style="--dark: url('assets/maps/dark_all/2/2_0.png'); --light: url('assets/maps/light_all/2/2_0.png')"></span>
-          <span style="--dark: url('assets/maps/dark_all/2/3_0.png'); --light: url('assets/maps/light_all/2/3_0.png')"></span>
-
-          <span style="--dark: url('assets/maps/dark_all/2/0_1.png'); --light: url('assets/maps/light_all/2/0_1.png')"></span>
-          <span style="--dark: url('assets/maps/dark_all/2/1_1.png'); --light: url('assets/maps/light_all/2/1_1.png')"></span>
-          <span style="--dark: url('assets/maps/dark_all/2/2_1.png'); --light: url('assets/maps/light_all/2/2_1.png')"></span>
-          <span style="--dark: url('assets/maps/dark_all/2/3_1.png'); --light: url('assets/maps/light_all/2/3_1.png')"></span>
-
-          <span style="--dark: url('assets/maps/dark_all/2/0_2.png'); --light: url('assets/maps/light_all/2/0_2.png')"></span>
-          <span style="--dark: url('assets/maps/dark_all/2/1_2.png'); --light: url('assets/maps/light_all/2/1_2.png')"></span>
-          <span style="--dark: url('assets/maps/dark_all/2/2_2.png'); --light: url('assets/maps/light_all/2/2_2.png')"></span>
-          <span style="--dark: url('assets/maps/dark_all/2/3_2.png'); --light: url('assets/maps/light_all/2/3_2.png')"></span>
-
-          <span style="--dark: url('assets/maps/dark_all/2/0_3.png'); --light: url('assets/maps/light_all/2/0_3.png')"></span>
-          <span style="--dark: url('assets/maps/dark_all/2/1_3.png'); --light: url('assets/maps/light_all/2/1_3.png')"></span>
-          <span style="--dark: url('assets/maps/dark_all/2/2_3.png'); --light: url('assets/maps/light_all/2/2_3.png')"></span>
-          <span style="--dark: url('assets/maps/dark_all/2/3_3.png'); --light: url('assets/maps/light_all/2/3_3.png')"></span>
-        </div>
-
-        <!-- Pins on exact Web Mercator coordinates -->
-        <div class="wish-pin" style="left: 35.63%; top: 26.86%" title="Nuuk, Greenland"></div>
-        <div class="wish-pin" style="left: 28.50%; top: 42.84%" title="The Bahamas"></div>
-        <div class="wish-pin" style="left: 29.61%; top: 66.42%" title="Patagonia"></div>
-        <div class="wish-pin" style="left: 49.19%; top: 36.63%" title="Basque Country, Spain"></div>
-        <div class="wish-pin" style="left: 83.74%; top: 40.95%" title="Shanghai, China"></div>
-        <div class="wish-pin" style="left: 78.84%; top: 49.62%" title="Singapore"></div>
-      </div>
-      <div class="map-label">where I wish I could be</div>
     </div>
   </div>
 </section>
