@@ -806,7 +806,7 @@
         </div>
       </div>
       <div class="rack-footer">
-        <span id="rack-ram">ram 11.6/96G · vpn-only</span>
+        <span id="rack-ram">ram 11.6/48G · vpn-only</span>
         <span class="rack-link">homelab ↗</span>
       </div>
     </a>
@@ -1109,7 +1109,7 @@
       node.classList.remove('is-available', 'is-executing', 'is-asleep')
       node.classList.add('is-' + state)
       label.textContent = cfg.text
-      if (ramEl) ramEl.textContent = `ram ${cfg.ram}/96G · vpn-only`
+      if (ramEl) ramEl.textContent = `ram ${cfg.ram}/48G · vpn-only`
       if (vramEl) vramEl.textContent = `${cfg.vram}/24G vram`
       setTimeout(sync, Math.min(msUntilNext + 100, 2147483647))
     }
