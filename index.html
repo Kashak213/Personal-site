@@ -750,7 +750,7 @@
           <span class="rack-dot live" aria-hidden="true"></span>
           <strong>vert.lab</strong> 2 x 4070 super
         </span>
-        <span class="rack-meta">24G vram</span>
+        <span class="rack-meta" id="rack-vram">20.4/24G vram</span>
       </div>
       <ul class="rack-list">
         <li class="rack-row">
@@ -787,7 +787,7 @@
         </div>
       </div>
       <div class="rack-footer">
-        <span>docker · vpn-only</span>
+        <span id="rack-ram">ram 7.4/96G · vpn-only</span>
         <span class="rack-link">homelab ↗</span>
       </div>
     </a>
@@ -1037,14 +1037,16 @@
   ;(function initAiNodeStatus() {
     const node = document.getElementById('ai-node')
     const label = document.getElementById('ai-node-state')
+    const ramEl = document.getElementById('rack-ram')
+    const vramEl = document.getElementById('rack-vram')
     if (!node || !label) return
 
     const HOUR = 3600 * 1000
     const EPOCH = Date.UTC(2026, 0, 1)
     const STATES = {
-      available: { text: 'available', minH: 2, maxH: 10, next: [['executing', 0.7], ['asleep', 0.3]] },
-      executing: { text: 'agents executing', minH: 1, maxH: 6, next: [['available', 0.65], ['asleep', 0.35]] },
-      asleep:    { text: 'asleep', minH: 16, maxH: 30, next: [['available', 0.8], ['executing', 0.2]] }
+      available: { text: 'available', ram: '7.4', vram: '20.4', minH: 2, maxH: 10, next: [['executing', 0.7], ['asleep', 0.3]] },
+      executing: { text: 'agents executing', ram: '18.6', vram: '22.8', minH: 1, maxH: 6, next: [['available', 0.65], ['asleep', 0.35]] },
+      asleep:    { text: 'asleep', ram: '4.8', vram: '0.9', minH: 16, maxH: 30, next: [['available', 0.8], ['executing', 0.2]] }
     }
 
     function mulberry32(seed) {
@@ -1084,9 +1086,12 @@
 
     function sync() {
       const { state, msUntilNext } = getStateAt(Date.now())
+      const cfg = STATES[state]
       node.classList.remove('is-available', 'is-executing', 'is-asleep')
       node.classList.add('is-' + state)
-      label.textContent = STATES[state].text
+      label.textContent = cfg.text
+      if (ramEl) ramEl.textContent = `ram ${cfg.ram}/96G · vpn-only`
+      if (vramEl) vramEl.textContent = `${cfg.vram}/24G vram`
       setTimeout(sync, Math.min(msUntilNext + 100, 2147483647))
     }
 
