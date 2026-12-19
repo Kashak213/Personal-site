@@ -525,6 +525,21 @@ a.b svg, a.b img {
   flex-shrink: 0;
 }
 
+a.b svg {
+  color: var(--c-text-3);
+  fill: none;
+  transition: color 0.15s ease;
+}
+
+a.b:hover svg {
+  color: var(--c-brand-1);
+}
+
+a.b img {
+  border-radius: 3px;
+  object-fit: contain;
+}
+
 .bracket {
   color: var(--c-brand-1);
   font-weight: 700;
