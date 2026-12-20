@@ -91,24 +91,10 @@
     }
 
     .side-note {
-      margin: 22px 0 28px;
-      padding: 16px 20px;
-      background: var(--c-bg-alt);
-      border: 1px dashed var(--c-divider);
-      border-radius: var(--radius);
-    }
-
-    .side-note-label {
-      font-family: var(--font-family-mono), monospace;
-      font-size: 11.5px;
-      color: var(--c-brand-1);
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
-    .side-note p {
-      margin: 0;
-      font-size: 15px;
+      margin: 0 0 24px;
+      padding: 2px 0 2px 16px;
+      border-left: 2px solid var(--c-border);
+      font-size: 15.5px;
       line-height: 27px;
       color: var(--c-text-2);
     }
@@ -125,14 +111,6 @@
       background: var(--c-bg-alt);
       border: 1px solid var(--c-divider);
       border-radius: var(--radius);
-    }
-
-    .info-card .gear-tag {
-      display: block;
-      font-family: var(--font-family-mono), monospace;
-      font-size: 11px;
-      color: var(--c-text-3);
-      margin-bottom: 4px;
     }
 
     .info-card h3 {
@@ -347,12 +325,9 @@
     <span>MIT License</span>
   </div>
 
-  <div class="side-note">
-    <div class="side-note-label">// why this exists</div>
-    <p>
+  <p class="side-note">
       This started as a fix for my own studying. I was using AI chat models to work through physics and calculus, and they kept burying the actual mechanism under polite filler and bolded bullet lists, then turning a one-line formula lookup into three paragraphs. Instead of paying for a tutor subscription, I treated it as a small ML problem: while building the plugin I read up on how post-training shapes model behavior and how in-context steering compares to fine-tuning, then tuned and compressed the result until it did exactly what I wanted. Once it worked, I packaged it as a free, open-source plugin so other students could use it on whatever AI they already have.
-    </p>
-  </div>
+  </p>
 
   <div class="spec-grid">
     <div class="spec-item">
@@ -444,15 +419,13 @@
 
   <div class="two-col-grid">
     <div class="info-card">
-      <span class="gear-tag">gear 1 · conceptual prompts</span>
-      <h3>Accelerated-Student Teacher (/teach)</h3>
+      <h3>Conceptual prompts: Teacher mode (<code>/teach</code>)</h3>
       <p>
         "Explain like a teacher talking to an accelerated student" beat generic "explain simply" prompts by a wide margin. It drops the patronizing warmup and forces a four-part causal order: core mental model, concrete mechanism, the design constraint (what breaks without it), and one subtle edge case.
       </p>
     </div>
     <div class="info-card">
-      <span class="gear-tag">gear 2 · everyday prompts</span>
-      <h3>Quick-Glance Compression (/quick)</h3>
+      <h3>Everyday prompts: Quick-glance mode (<code>/quick</code>)</h3>
       <p>
         Factual lookups, commands, and routine questions route to a terse mode that cuts wasted output tokens. The answer lands on line one with filler and optional articles stripped, while numbers, equations, code blocks, and negations stay exact.
       </p>
