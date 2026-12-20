@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>vert.study · Open-Source AI Tutor Plugin</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/images/logo.jpg">
+  <link rel="stylesheet" href="assets/css/global.css">
+
+  <script>
+    function applyTheme() {
+      let savedTheme = null
+      try {
+        savedTheme = localStorage.getItem('dark')
+      } catch (e) {}
+      const meta = document.querySelector('meta[name=theme-color]')
+      if (savedTheme !== null) {
+        if (savedTheme === 'true') {
+          document.documentElement.classList.add('dark')
+          meta.setAttribute('content', '#0c0c0e')
+        } else {
+          document.documentElement.classList.remove('dark')
+          meta.setAttribute('content', '#f4f1ea')
+        }
+      } else {
+        document.documentElement.classList.add('dark')
+        meta.setAttribute('content', '#0c0c0e')
+      }
+    }
+    applyTheme()
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    h2[id] {
+      scroll-margin-top: 72px;
+    }
+
+    .post-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin: -10px 0 28px;
+      font-family: var(--font-family-mono), monospace;
+      font-size: 12.5px;
+      color: var(--c-text-3);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: var(--radius);
+      background: var(--c-indigo-soft);
+      color: var(--c-indigo-1);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin: 22px 0 28px;
+      border-top: 1px solid var(--c-divider);
+      border-bottom: 1px solid var(--c-divider);
+    }
+
+    .spec-item {
+      padding: 10px 12px 10px 0;
+    }
+
+    .spec-label {
+      display: block;
+      font-family: var(--font-family-mono), monospace;
+      font-size: 11px;
+      color: var(--c-text-3);
+      margin-bottom: 3px;
+    }
+
+    .spec-value {
+      font-family: var(--font-family-mono), monospace;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--c-text-1);
+    }
+
+    .side-note {
+      margin: 22px 0 28px;
+      padding: 16px 20px;
+      background: var(--c-bg-alt);
+      border: 1px dashed var(--c-divider);
+      border-radius: var(--radius);
+    }
+
+    .side-note-label {
+      font-family: var(--font-family-mono), monospace;
+      font-size: 11.5px;
+      color: var(--c-brand-1);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .side-note p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 27px;
+      color: var(--c-text-2);
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin: 18px 0 26px;
+    }
+
+    .info-card {
+      padding: 16px 18px;
+      background: var(--c-bg-alt);
+      border: 1px solid var(--c-divider);
+      border-radius: var(--radius);
+    }
+
+    .info-card .gear-tag {
+      display: block;
+      font-family: var(--font-family-mono), monospace;
+      font-size: 11px;
+      color: var(--c-text-3);
+      margin-bottom: 4px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--c-text-1);
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--c-text-2);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 28px;
+      border-top: 1px solid var(--c-divider);
+      border-bottom: 1px solid var(--c-divider);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--c-divider);
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table th {
+      font-family: var(--font-family-mono), monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--c-text-3);
+    }
+
+    .data-table td {
+      color: var(--c-text-2);
+    }
+
+    .data-table td strong {
+      color: var(--c-text-1);
+      font-family: var(--font-family-mono), monospace;
+      font-size: 13px;
+    }
+
+    .data-table tr.is-picked td {
+      color: var(--c-text-1);
+    }
+
+    .data-table tr.is-picked td:first-child strong {
+      color: var(--c-brand-1);
+    }
+
+    .stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: 18px 0 28px;
+    }
+
+    .stage-card {
+      padding: 2px 0 2px 16px;
+      border-left: 2px solid var(--c-divider);
+    }
+
+    .stage-card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      line-height: 1.3;
+      color: var(--c-text-1);
+    }
+
+    .stage-card .stage-tag {
+      font-family: var(--font-family-mono), monospace;
+      font-size: 11.5px;
+      color: var(--c-brand-1);
+      margin-right: 8px;
+      font-weight: 700;
+    }
+
+    .stage-card p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 27px;
+      color: var(--c-text-2);
+    }
+
+    .callout-note {
+      margin: 22px 0 28px;
+      padding: 14px 18px;
+      background: var(--c-bg-alt);
+      border: 1px dashed var(--c-divider);
+      border-radius: var(--radius);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--c-text-2);
+    }
+
+    .post-meta-bar {
+      margin-inline: auto;
+      margin-top: 40px;
+      margin-bottom: 40px;
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      padding-inline: var(--main-padding);
+      max-width: var(--max-width);
+      color: var(--c-text-2);
+      font-size: 15px;
+    }
+
+    @media (max-width: 700px) {
+      .spec-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="nav-container">
+  <nav>
+    <div class="nav-title">
+      <a href="index.html">Michael</a>
+    </div>
+
+    <div class="nav-menu nav-mobile">
+      <div class="nav-element">
+        <button class="dark-toggle" role="switch" aria-label="Toggle dark mode">
+          <span class="dark-toggle__check">
+            <span class="dark-toggle__icon">
+              <svg class="sun" aria-hidden="true" focusable="false"><use xlink:href="#sun"></use></svg>
+              <svg class="moon" aria-hidden="true" focusable="false"><use xlink:href="#moon"></use></svg>
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="nav-element">
+        <a href="" class="hamburger-toggle" aria-label="Toggle menu">
+          <svg aria-hidden="true" focusable="false">
+            <use xlink:href="#menu"></use>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="nav-popup">
+      <a href="projects.html">projects</a>
+      <a href="blog.html">blog</a>
+      <a href="tech-yap.html">tech yap</a>
+      <a href="resume.html">resume</a>
+      <a href="https://github.com/Kashak213">github</a>
+    </div>
+
+    <div class="nav-menu nav-desktop">
+      <div class="nav-element">
+        <a href="projects.html" style="color: var(--c-brand-1); font-weight: 600;">projects</a>
+        <a href="blog.html">blog</a>
+        <a href="tech-yap.html">tech yap</a>
+        <a href="resume.html">resume</a>
+        <div class="my-time" data-timezone="America/New_York" title="Time in my timezone (EST)" tabindex="0">
+          19:33
+        </div>
+      </div>
+      <div class="nav-element">
+        <button class="dark-toggle" role="switch" aria-label="Toggle dark mode">
+          <span class="dark-toggle__check">
+            <span class="dark-toggle__icon">
+              <svg class="sun" aria-hidden="true" focusable="false"><use xlink:href="#sun"></use></svg>
+              <svg class="moon" aria-hidden="true" focusable="false"><use xlink:href="#moon"></use></svg>
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="nav-element">
+        <a href="https://github.com/Kashak213" aria-label="GitHub" title="GitHub profile">
+          <svg aria-hidden="true" focusable="false">
+            <use xlink:href="#github"></use>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<main>
+  <h1>Open-Source AI Tutor Plugin</h1>
+
+  <div class="post-header-meta">
+    <span class="status-badge">Side Project</span>
+    <span>Applied ML · Prompt Engineering · Open Source</span>
+    <span>·</span>
+    <span>MIT License</span>
+  </div>
+
+  <div class="side-note">
+    <div class="side-note-label">// why this exists</div>
+    <p>
+      This started as a fix for my own studying. I was using AI chat models to work through physics and calculus, and they kept burying the actual mechanism under polite filler and bolded bullet lists, then turning a one-line formula lookup into three paragraphs. Instead of paying for a tutor subscription, I treated it as a small ML problem: while building the plugin I read up on how post-training shapes model behavior and how in-context steering compares to fine-tuning, then tuned and compressed the result until it did exactly what I wanted. Once it worked, I packaged it as a free, open-source plugin so other students could use it on whatever AI they already have.
+    </p>
+  </div>
+
+  <div class="spec-grid">
+    <div class="spec-item">
+      <span class="spec-label">Type</span>
+      <span class="spec-value">Model-Agnostic Plugin</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">Cost to Run</span>
+      <span class="spec-value">$0 · No API Keys</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">Memory Spec</span>
+      <span class="spec-value">1,355 / 1,500 chars</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">Targets</span>
+      <span class="spec-value">Gemini · ChatGPT · Claude</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: -12px 0 28px;">
+    <!-- TODO: replace href with the real repo URL once it's public -->
+    <a class="b" href="#" id="repo-link" title="GitHub repo (link coming soon)">
+      <svg aria-hidden="true" focusable="false" style="fill: currentColor;"><use xlink:href="#github"></use></svg>
+      GitHub Repo (coming soon) ↗
+    </a>
+    <a class="b" href="#research">Skip to Research ↓</a>
+    <a class="b" href="#architecture">Skip to Architecture ↓</a>
+  </div>
+
+  <h2>The Problem: Default Chat Models Are Bad Tutors</h2>
+
+  <p>
+    Frontier models already know graduate-level math, physics, and CS. For a self-learner the bottleneck is alignment bias, not missing knowledge. RLHF post-training pushes general assistants to sound polite, exhaustive, and uniformly structured. Ask a conceptual physics question and you get empty praise, a dictionary definition, and a wall of flashcard bullets that hides the physical mechanism.
+  </p>
+
+  <p>
+    Quick lookups fail the opposite way. A single unit conversion or terminal command comes back padded with caveats and a summary bow. Commercial "AI tutor" products mostly fix this by wrapping proprietary APIs behind a subscription or fine-tuning narrow models that fall behind the frontier within months. So the question I set for myself was simple: what is the smallest zero-cost steering layer that reliably turns any frontier LLM into a good tutor, and still works across chat apps, IDE agents, and open-source distributions?
+  </p>
+
+  <h2 id="research">Applied ML Research: Picking a Steering Method</h2>
+
+  <p>
+    Before packaging anything, I compared three standard adaptation approaches against four constraints for a student tool: zero hosting cost, portability across models, surviving rapid model releases, and fitting inside consumer context limits.
+  </p>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Strengths</th>
+          <th>Failure Modes</th>
+          <th>Portability</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Fine-Tuning (LoRA / SFT / DPO)</strong></td>
+          <td>Bakes tone and formatting into token probabilities with no prompt overhead.</td>
+          <td>Needs curated preference data, GPU hosting, and full retraining every base-model upgrade.</td>
+          <td>Locked to one open-weight checkpoint.</td>
+        </tr>
+        <tr>
+          <td><strong>Retrieval Only (RAG / NotebookLM)</strong></td>
+          <td>Grounds practice problems and citations in exact textbooks or lecture PDFs.</td>
+          <td>Adds facts but does nothing about RLHF verbosity, filler, or shallow pedagogy.</td>
+          <td>High for facts, weak for teaching voice.</td>
+        </tr>
+        <tr class="is-picked">
+          <td><strong>In-Context Routing + Skill Specs</strong></td>
+          <td>Zero compute cost, instant updates, transfers immediately across frontier models.</td>
+          <td>Must be tightly compressed to avoid instruction drift and fit 1,500-char memory slots.</td>
+          <td>Works on every LLM and agent IDE.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    In-context behavioral routing with progressive disclosure won clearly. Rather than retraining weights to imitate a teacher, a compact policy redirects how the pretrained model spends its output during decoding. Curriculum grounding (NotebookLM practice tests, reference sheets) stays a separate, optional layer.
+  </p>
+
+  <h2>Two-Gear Routing</h2>
+
+  <p>
+    Testing across physics, calculus, and software prompts showed the biggest quality jump came from classifying intent first and then answering in one of two very different registers.
+  </p>
+
+  <div class="two-col-grid">
+    <div class="info-card">
+      <span class="gear-tag">gear 1 · conceptual prompts</span>
+      <h3>Accelerated-Student Teacher (/teach)</h3>
+      <p>
+        "Explain like a teacher talking to an accelerated student" beat generic "explain simply" prompts by a wide margin. It drops the patronizing warmup and forces a four-part causal order: core mental model, concrete mechanism, the design constraint (what breaks without it), and one subtle edge case.
+      </p>
+    </div>
+    <div class="info-card">
+      <span class="gear-tag">gear 2 · everyday prompts</span>
+      <h3>Quick-Glance Compression (/quick)</h3>
+      <p>
+        Factual lookups, commands, and routine questions route to a terse mode that cuts wasted output tokens. The answer lands on line one with filler and optional articles stripped, while numbers, equations, code blocks, and negations stay exact.
+      </p>
+    </div>
+  </div>
+
+  <p>
+    Two more constraints turned out to matter. Explicit negative rules against RLHF formatting habits (decorative em dashes, bold-colon bullet lists, paragraph-ending recaps) made answers read like office hours instead of a generated slide deck. And compressing the full spec down to <code>1,355</code> characters let the same routing logic fit inside strict <code>1,500</code>-character memory boxes like Gemini's Personal Intelligence settings with zero truncation.
+  </p>
+
+  <h2 id="architecture">Architecture: Write Once, Run Everywhere</h2>
+
+  <p>
+    The core teaching policy lives in one source ruleset, separate from platform packaging. That single source compiles into three distribution tiers inside one lightweight repo, with no backend servers or API keys.
+  </p>
+
+  <div class="stage-list">
+    <div class="stage-card">
+      <h3><span class="stage-tag">T1</span>Zero-Setup Consumer Kit (all-in-one <code>.txt</code>)</h3>
+      <p>
+        Drag-and-drop or paste into any web AI chat (ChatGPT, Claude, Gemini, Copilot). A non-technical student can be running it in about ten seconds.
+      </p>
+    </div>
+    <div class="stage-card">
+      <h3><span class="stage-tag">T2</span>Persistent Memory Block (under 1,500 chars)</h3>
+      <p>
+        Fits Gemini Personal Intelligence, Custom Instructions, and dedicated Gems or Projects so the behavior sticks across every new chat.
+      </p>
+    </div>
+    <div class="stage-card">
+      <h3><span class="stage-tag">T3</span>Native Agent Plugin (<code>plugin.json</code> · <code>gemini-extension.json</code> · <code>SKILL.md</code>)</h3>
+      <p>
+        Slash commands (<code>/teach</code>, <code>/quick</code>) and scoped rules for Antigravity, Gemini CLI, Claude Code, and Cline.
+      </p>
+    </div>
+  </div>
+
+  <p>
+    A common failure with big monolithic system prompts is rule interference: an instruction tuned for terse chat replies will wreck a research paper or a client email. So the tutor rules carry explicit scope boundaries and only govern in-chat learning and lookups. Sibling modules handle real-world writing (<code>/email</code> for email drafting, <code>/draft</code> for Google Docs, research prose, and form answers), and each one can be enabled or shared on its own without breaking the others.
+  </p>
+
+  <h2>Using It &amp; What's Next</h2>
+
+  <p>
+    Because there's no backend, it pairs directly with free study tools. My own loop is the Teacher layer for intuition plus NotebookLM loaded with lecture notes or Olympiad problem sets for targeted practice tests, which closes the gap between understanding a concept and actually recalling it under pressure.
+  </p>
+
+  <p>
+    The plugin ships under MIT on GitHub Releases as one cross-platform ZIP with plain-text quick-start guides and the native agent manifests. Contributors can fork the <code>SKILL.md</code> playbooks, try new subject registers (Physics Olympiad heuristics are next on my list), and open pull requests. The next milestone is a lightweight Manifest V3 Chrome extension that runs a client-side detector for bloated AI phrasing and offers one-click switching between Tutor, Email, and Plain-Text Application modes right inside browser text fields, while the core teaching specs stay open source.
+  </p>
+
+  <div class="callout-note">
+    <strong>Stack Summary:</strong> In-context behavioral steering · intent routing · context-budget compression · Markdown skill specs (<code>SKILL.md</code>) · <code>plugin.json</code> / <code>gemini-extension.json</code> manifests · NotebookLM for grounding · MIT license via GitHub Releases.
+  </div>
+</main>
+
+<div class="post-meta-bar">
+  <div>December 2026 · <a href="projects.html">← all projects</a> · <a href="blog.html">blog</a></div>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <div>© 2026 Michael</div>
+    <div style="font-family: Tahoma, sans-serif">
+      <span style="font-size: 8px" title="Page generation time">
+        0.008 sec,
+      </span>
+      <span style="font-size: 8px" title="Unique page views">
+        #1
+      </span>
+    </div>
+  </div>
+</footer>
+
+<svg style="display: none" aria-hidden="true" focusable="false">
+  <symbol id="sun" viewBox="0 0 24 24">
+    <path d="M12,18c-3.3,0-6-2.7-6-6s2.7-6,6-6s6,2.7,6,6S15.3,18,12,18zM12,8c-2.2,0-4,1.8-4,4c0,2.2,1.8,4,4,4c2.2,0,4-1.8,4-4C16,9.8,14.2,8,12,8z"></path>
+    <path d="M12,4c-0.6,0-1-0.4-1-1V1c0-0.6,0.4-1,1-1s1,0.4,1,1v2C13,3.6,12.6,4,12,4z"></path>
+    <path d="M12,24c-0.6,0-1-0.4-1-1v-2c0-0.6,0.4-1,1-1s1,0.4,1,1v2C13,23.6,12.6,24,12,24z"></path>
+    <path d="M5.6,6.6c-0.3,0-0.5-0.1-0.7-0.3L3.5,4.9c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l1.4,1.4c0.4,0.4,0.4,1,0,1.4C6.2,6.5,5.9,6.6,5.6,6.6z"></path>
+    <path d="M19.8,20.8c-0.3,0-0.5-0.1-0.7-0.3l-1.4-1.4c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l1.4,1.4c0.4,0.4,0.4,1,0,1.4C20.3,20.7,20,20.8,19.8,20.8z"></path>
+    <path d="M3,13H1c-0.6,0-1-0.4-1-1s0.4-1,1-1h2c0.6,0,1,0.4,1,1S3.6,13,3,13z"></path>
+    <path d="M23,13h-2c-0.6,0-1-0.4-1-1s0.4-1,1-1h2c0.6,0,1,0.4,1,1S23.6,13,23,13z"></path>
+    <path d="M4.2,20.8c-0.3,0-0.5-0.1-0.7-0.3c-0.4-0.4-0.4-1,0-1.4l1.4-1.4c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-1.4,1.4C4.7,20.7,4.5,20.8,4.2,20.8z"></path>
+    <path d="M18.4,6.6c-0.3,0-0.5-0.1-0.7-0.3c-0.4-0.4-0.4-1,0-1.4l1.4-1.4c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-1.4,1.4C18.9,6.5,18.6,6.6,18.4,6.6z"></path>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 24 24">
+    <path d="M12.1,22c-0.3,0-0.6,0-0.9,0c-5.5-0.5-9.5-5.4-9-10.9c0.4-4.8,4.2-8.6,9-9c0.4,0,0.8,0.2,1,0.5c0.2,0.3,0.2,0.8-0.1,1.1c-2,2.7-1.4,6.4,1.3,8.4c2.1,1.6,5,1.6,7.1,0c0.3-0.2,0.7-0.3,1.1-0.1c0.3,0.2,0.5,0.6,0.5,1c-0.2,2.7-1.5,5.1-3.6,6.8C16.6,21.2,14.4,22,12.1,22zM9.3,4.4c-2.9,1-5,3.6-5.2,6.8c-0.4,4.4,2.8,8.300,7.2,8.7c2.1,0.2,4.2-0.4,5.8-1.8c1.1-0.9,1.9-2.1,2.4-3.4c-2.5,0.9-5.3,0.5-7.5-1.1C9.2,11.4,8.1,7.7,9.3,4.4z"></path>
+  </symbol>
+  <symbol id="github" viewBox="0 0 24 24">
+    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.760-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.540-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.960-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.240 2.873.120 3.176.765.840 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.420.360.810 1.096.810 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.210.690.825.570C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+  </symbol>
+  <symbol id="menu" viewBox="0 0 24 24">
+    <path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path>
+  </symbol>
+</svg>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // Placeholder repo link: block navigation until the real URL is added
+  const repoLink = document.getElementById('repo-link')
+  if (repoLink && repoLink.getAttribute('href') === '#') {
+    repoLink.addEventListener('click', (e) => e.preventDefault())
+  }
+</script>
+</body>
+</html>
