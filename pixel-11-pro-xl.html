@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -99,12 +99,11 @@
     .phone-gallery {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      gap: 24px;
       width: 100%;
-      padding: 24px 20px;
-      background: var(--c-bg-alt);
-      border: 1px solid var(--c-divider);
-      border-radius: var(--radius);
+      padding: 20px 0;
+      border-top: 1px solid var(--c-divider);
+      border-bottom: 1px solid var(--c-divider);
     }
 
     .phone-frame {
@@ -115,7 +114,7 @@
     }
 
     .phone-frame img {
-      height: 290px;
+      height: 280px;
       width: auto;
       max-width: 100%;
       object-fit: contain;
@@ -123,7 +122,7 @@
 
     .phone-frame-label {
       font-family: var(--font-family-mono), monospace;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--c-text-3);
     }
 
@@ -136,45 +135,35 @@
       }
     }
 
-    .skip-pill {
+    .skip-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      margin: 0 4px;
-      padding: 3px 10px;
+      gap: 4px;
+      margin-left: 4px;
       font-family: var(--font-family-mono), monospace;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--c-brand-1);
-      background: var(--c-brand-soft);
-      border: 1px solid color-mix(in srgb, var(--c-brand-1) 35%, transparent);
-      border-radius: var(--radius);
-      text-decoration: none;
-      vertical-align: baseline;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    .skip-pill:hover {
-      background: color-mix(in srgb, var(--c-brand-1) 22%, transparent);
-      border-color: var(--c-brand-1);
-      text-decoration: none;
+    .skip-link:hover {
+      color: var(--c-brand-2);
     }
 
-    .chart-card {
+    .figure-flat {
       width: 100%;
-      padding: 20px 22px 16px;
-      background: var(--c-bg-alt);
-      border: 1px solid var(--c-divider);
-      border-radius: var(--radius);
+      padding: 16px 0 12px;
+      border-top: 1px solid var(--c-divider);
+      border-bottom: 1px solid var(--c-divider);
     }
 
     .chart-title {
       font-family: var(--font-family-mono), monospace;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--c-text-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--c-text-1);
       margin-bottom: 4px;
     }
 
@@ -192,10 +181,9 @@
 
     .data-table-wrap {
       overflow-x: auto;
-      margin: 18px 0 28px;
-      border: 1px solid var(--c-divider);
-      border-radius: var(--radius);
-      background: var(--c-bg-alt);
+      margin: 20px 0 28px;
+      border-top: 1px solid var(--c-divider);
+      border-bottom: 1px solid var(--c-divider);
     }
 
     .data-table {
@@ -208,7 +196,7 @@
     .data-table th,
     .data-table td {
       text-align: left;
-      padding: 11px 14px;
+      padding: 10px 12px 10px 0;
       border-bottom: 1px solid var(--c-divider);
       vertical-align: top;
     }
@@ -220,10 +208,9 @@
     .data-table th {
       font-family: var(--font-family-mono), monospace;
       font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-weight: 600;
       color: var(--c-text-3);
-      background: var(--c-bg);
+      background: transparent;
     }
 
     .data-table td {
@@ -236,16 +223,7 @@
       font-size: 13px;
     }
 
-    .cite {
-      font-family: var(--font-family-mono), monospace;
-      font-size: 11.5px;
-      vertical-align: super;
-      line-height: 0;
-      margin-left: 1px;
-      text-decoration: none;
-    }
-
-    .sources-list {
+.sources-list {
       list-style: decimal;
       padding-left: 1.4rem;
       margin: 14px 0 0;
@@ -370,11 +348,11 @@
   </div>
 
   <p>
-    The Google Pixel 11 Pro XL hit shelves on August 20, 2026, eight days after the August 12 announcement.<a class="cite" href="#src-1">[1]</a> For a lot of phone nerds, launch week felt like a letdown. Google killed off the super niche infrared temperature sensor from the Pixel 10 Pro and swapped that spot on the visor for a notification LED ring called HiLight.<a class="cite" href="#src-2">[2]</a> On paper, hardware barely moved. The chip stayed on a 3nm process node and the 6.8-inch OLED panel looked identical, even though real-world battery endurance jumped thanks to the Tensor G6 and the 5,115 mAh cell.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-3">[3]</a>
+    The Google Pixel 11 Pro XL hit shelves on August 20, 2026, eight days after the August 12 announcement. For a lot of phone nerds, launch week felt like a letdown. Google killed off the super niche infrared temperature sensor from the Pixel 10 Pro and swapped that spot on the visor for a notification LED ring called HiLight. On paper, hardware barely moved. The chip stayed on a 3nm process node and the 6.8-inch OLED panel looked identical, even though real-world battery endurance jumped thanks to the Tensor G6 and the 5,115 mAh cell.
   </p>
 
   <p>
-    I burned through hours of tech YouTube reviews and heard the "Don't upgrade" script a hundred times. Fair advice if you already owned a Pixel 10 Pro. I didn't. I needed a fresh flagship with an unlockable bootloader, enough memory to run local models, and a battery that survives more than 12 hours of heavy use without begging for a charger. The Pixel 10 barely cleared that bar, while the Pixel 11 Pro XL cleared it cleanly once you stepped up to the 16GB RAM storage tiers.<a class="cite" href="#src-1">[1]</a>
+    I burned through hours of tech YouTube reviews and heard the "Don't upgrade" script a hundred times. Fair advice if you already owned a Pixel 10 Pro. I didn't. I needed a fresh flagship with an unlockable bootloader, enough memory to run local models, and a battery that survives more than 12 hours of heavy use without begging for a charger. The Pixel 10 barely cleared that bar, while the Pixel 11 Pro XL cleared it cleanly once you stepped up to the 16GB RAM storage tiers.
   </p>
 
   <p>
@@ -408,57 +386,55 @@
   <h2 id="specs">Specs &amp; The Hardware Tradeoff</h2>
 
   <p>
-    I want to start with the best and worst part of this phone at the same time: the internal hardware. For sale pricing, you get 16GB of LPDDR5X RAM, fast UFS 4.0 storage up to 1TB, a sharp 3,600-nit LTPO display, and a rigid aluminum frame sandwiched in Gorilla Glass Victus 2.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-3">[3]</a> You don't pay for the brand logo on the back. You pay for the phone.
+    I want to start with the best and worst part of this phone at the same time: the internal hardware. For sale pricing, you get 16GB of LPDDR5X RAM, fast UFS 4.0 storage up to 1TB, a sharp 3,600-nit LTPO display, and a rigid aluminum frame sandwiched in Gorilla Glass Victus 2. You don't pay for the brand logo on the back. You pay for the phone.
   </p>
 
   <p>
-    What you are definitely not paying for is raw CPU and GPU dominance. Don't get me wrong, the Tensor line is wild engineering in its own lane, and Google clearly builds it for a specific job. Still, Google never puts raw Geekbench charts on a billboard for a reason. In CPU grunt, Tensor G6 sits closer to an older Apple A16 Bionic than current Snapdragon or Apple Pro flagships, paired with an Imagination PowerVR GPU that still trails top Adreno chips in heavy 3D gaming.<a class="cite" href="#src-4">[4]</a><a class="cite" href="#src-5">[5]</a>
+    What you are definitely not paying for is raw CPU and GPU dominance. Don't get me wrong, the Tensor line is wild engineering in its own lane, and Google clearly builds it for a specific job. Still, Google never puts raw Geekbench charts on a billboard for a reason. In CPU grunt, Tensor G6 sits closer to an older Apple A16 Bionic than current Snapdragon or Apple Pro flagships, paired with an Imagination PowerVR GPU that still trails top Adreno chips in heavy 3D gaming.
   </p>
 
   <figure>
-    <div class="chart-card">
-      <div class="chart-title">Tensor G6 Silicon Architecture (TSMC 3nm N3P)</div>
-      <div class="chart-sub">7-core Armv9.3-A CPU cluster (1+4+2) + PowerVR GPU + 5th-gen TPU · Sources: <a href="https://nanoreview.net/en/soc/google-tensor-g6" target="_blank" rel="noopener">NanoReview</a>, <a href="https://browser.geekbench.com/v7/cpu/112092" target="_blank" rel="noopener">Geekbench</a>, <a href="https://gadgets.beebom.com/guides/google-tensor-g6-benchmark-specs" target="_blank" rel="noopener">Beebom</a></div>
-      <svg class="chart-svg" viewBox="0 0 700 230" role="img" aria-label="Google Tensor G6 block diagram showing 7-core CPU, PowerVR GPU, 5th-gen TPU, Titan M3, and MediaTek M90 modem">
-        <rect x="8" y="8" width="684" height="214" rx="8" fill="none" stroke="var(--c-border)" stroke-width="1.2" stroke-dasharray="4 3"/>
-        <text x="22" y="30" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="11" font-weight="600">GOOGLE TENSOR G6 · TSMC N3P (3nm) · KODIAK PLATFORM</text>
+    <div class="figure-flat">
+      <div class="chart-title">Tensor G6 Silicon Architecture (TSMC 3nm N3P, kodiak)</div>
+      <div class="chart-sub">7-core Armv9.3-A CPU cluster (1+4+2), PowerVR GPU, and 5th-gen TPU · Sources: <a href="https://nanoreview.net/en/soc/google-tensor-g6" target="_blank" rel="noopener">NanoReview</a>, <a href="https://browser.geekbench.com/v7/cpu/112092" target="_blank" rel="noopener">Geekbench</a>, <a href="https://gadgets.beebom.com/guides/google-tensor-g6-benchmark-specs" target="_blank" rel="noopener">Beebom</a></div>
+      <svg class="chart-svg" viewBox="0 0 700 204" role="img" aria-label="Google Tensor G6 schematic showing 7-core CPU, PowerVR GPU, 5th-gen TPU, Titan M3, and MediaTek M90 modem">
+        <!-- Top schematic bus line -->
+        <line x1="0" y1="12" x2="700" y2="12" stroke="var(--c-divider)" stroke-width="1"/>
+        <line x1="0" y1="126" x2="700" y2="126" stroke="var(--c-divider)" stroke-width="1"/>
+        <!-- Vertical column dividers -->
+        <line x1="234" y1="12" x2="234" y2="196" stroke="var(--c-divider)" stroke-width="1"/>
+        <line x1="468" y1="12" x2="468" y2="196" stroke="var(--c-divider)" stroke-width="1"/>
 
-        <!-- CPU Block -->
-        <rect x="22" y="44" width="215" height="108" rx="6" fill="var(--c-bg)" stroke="var(--c-brand-1)" stroke-width="1.5"/>
-        <text x="34" y="66" fill="var(--c-brand-1)" font-family="ui-monospace, monospace" font-size="12" font-weight="700">7-CORE CPU (1+4+2)</text>
-        <text x="34" y="88" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5">1x Arm C1-Ultra @ 4.11 GHz</text>
-        <text x="34" y="108" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">4x Arm C1-Pro   @ 3.38 GHz</text>
-        <text x="34" y="128" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">2x Arm C1-Pro   @ 2.65 GHz</text>
-        <text x="34" y="144" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10">ISA: Armv9.3-A + SME / SME2 / i8mm</text>
+        <!-- Col 1: CPU -->
+        <text x="4" y="34" fill="var(--c-brand-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">CPU CLUSTER (1+4+2)</text>
+        <text x="4" y="56" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5">1x Arm C1-Ultra @ 4.11 GHz</text>
+        <text x="4" y="75" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">4x Arm C1-Pro   @ 3.38 GHz</text>
+        <text x="4" y="94" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">2x Arm C1-Pro   @ 2.65 GHz</text>
+        <text x="4" y="113" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10.5">Armv9.3-A · SME / SME2 / i8mm</text>
 
-        <!-- TPU Block (Highlighted) -->
-        <rect x="251" y="44" width="212" height="108" rx="6" fill="var(--c-green-soft)" stroke="var(--c-green-1)" stroke-width="1.8"/>
-        <text x="263" y="66" fill="var(--c-green-1)" font-family="ui-monospace, monospace" font-size="12" font-weight="700">5TH-GEN GOOGLE TPU</text>
-        <text x="263" y="88" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5">+50% compute vs Tensor G5</text>
-        <text x="263" y="108" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">LiteRT &amp; AI Edge native</text>
-        <text x="263" y="128" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">On-device Gemma / Nano</text>
-        <text x="263" y="144" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10">Low-power sustained inference</text>
+        <!-- Col 2: TPU -->
+        <text x="248" y="34" fill="var(--c-green-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">5TH-GEN GOOGLE TPU</text>
+        <text x="248" y="56" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5">+50% compute vs Tensor G5</text>
+        <text x="248" y="75" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">LiteRT &amp; AI Edge native</text>
+        <text x="248" y="94" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">On-device Gemma / Nano</text>
+        <text x="248" y="113" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10.5">Low-power sustained inference</text>
 
-        <!-- GPU Block -->
-        <rect x="477" y="44" width="201" height="108" rx="6" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="1.5"/>
-        <text x="489" y="66" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="12" font-weight="700">GPU (POWERVR)</text>
-        <text x="489" y="88" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">Imagination CXTP-48-1536</text>
-        <text x="489" y="108" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">6 CUs @ 1,286 MHz</text>
-        <text x="489" y="128" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">OpenCL: ~7,779 pts</text>
-        <text x="489" y="144" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10">Trails Snapdragon Adreno</text>
+        <!-- Col 3: GPU -->
+        <text x="482" y="34" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">GPU (POWERVR)</text>
+        <text x="482" y="56" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">Imagination CXTP-48-1536</text>
+        <text x="482" y="75" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">6 CUs @ 1,286 MHz</text>
+        <text x="482" y="94" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">OpenCL: ~7,779 pts</text>
+        <text x="482" y="113" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10.5">Trails Snapdragon Adreno</text>
 
-        <!-- Bottom strip: RAM, Titan M3, Modem -->
-        <rect x="22" y="164" width="215" height="44" rx="6" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="1.2"/>
-        <text x="34" y="183" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">16GB LPDDR5X RAM</text>
-        <text x="34" y="199" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10">512GB / 1TB Zoned UFS 4.0</text>
+        <!-- Bottom row: RAM, Titan M3, Modem -->
+        <text x="4" y="150" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">16GB LPDDR5X RAM</text>
+        <text x="4" y="169" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10.5">512GB / 1TB Zoned UFS 4.0</text>
 
-        <rect x="251" y="164" width="212" height="44" rx="6" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="1.2"/>
-        <text x="263" y="183" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">TITAN M3 SECURITY</text>
-        <text x="263" y="199" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10">Post-quantum secure boot + MTE</text>
+        <text x="248" y="150" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">TITAN M3 SECURITY</text>
+        <text x="248" y="169" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10.5">Post-quantum boot + Arm MTE</text>
 
-        <rect x="477" y="164" width="201" height="44" rx="6" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="1.2"/>
-        <text x="489" y="183" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">MEDIATEK M90 MODEM</text>
-        <text x="489" y="199" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10">Ditched Samsung Exynos radio</text>
+        <text x="482" y="150" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">MEDIATEK M90 MODEM</text>
+        <text x="482" y="169" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10.5">Replaced Samsung Exynos radio</text>
       </svg>
     </div>
     <figcaption>
@@ -467,11 +443,11 @@
   </figure>
 
   <p>
-    At full retail, I completely get why someone looks at those numbers, calls the Pixel a scam, and buys a Samsung or a chunky Chinese gaming brick with a monster Snapdragon chip and a 6,000 mAh battery. Also, quick correction to my own pre-launch hype: Tensor G6 was never built on 2nm. Rumors had half the tech sphere convinced Google would jump straight to TSMC N2 right before Apple's fall launch, until Google's own hardware team confirmed G6 runs on an enhanced TSMC 3nm (N3P) node instead.<a class="cite" href="#src-6">[6]</a>
+    At full retail, I completely get why someone looks at those numbers, calls the Pixel a scam, and buys a Samsung or a chunky Chinese gaming brick with a monster Snapdragon chip and a 6,000 mAh battery. Also, quick correction to my own pre-launch hype: Tensor G6 was never built on 2nm. Rumors had half the tech sphere convinced Google would jump straight to TSMC N2 right before Apple's fall launch, until Google's own hardware team confirmed G6 runs on an enhanced TSMC 3nm (N3P) node instead.
   </p>
 
   <figure>
-    <div class="chart-card">
+    <div class="figure-flat">
       <div class="chart-title">Geekbench 6 CPU Reality Check (Single-Core vs Multi-Core)</div>
       <div class="chart-sub">Tensor G6 makes real generational gains over G5, yet still lands near older Apple silicon in single-thread benchmarks · Sources: <a href="https://nanoreview.net/en/soc/google-tensor-g6" target="_blank" rel="noopener">NanoReview</a>, <a href="https://www.phonearena.com/news/I-tested-the-Pixel-11-Pro-XLs-Tensor-G6-Its-faster-but-Snapdragon-is-still-far-ahead_id182738" target="_blank" rel="noopener">PhoneArena</a></div>
       <svg class="chart-svg" viewBox="0 0 680 195" role="img" aria-label="Horizontal bar chart comparing Geekbench 6 CPU scores for Tensor G6, Tensor G5, and Apple A16 Bionic">
@@ -507,7 +483,7 @@
       </svg>
     </div>
     <figcaption>
-      Geekbench 6 averages (higher is better). In Geekbench 7, Pixel 11 Pro XL scores ~2,112 single / 5,196 multi.<a class="cite" href="#src-5">[5]</a>
+      Geekbench 6 averages (higher is better). In Geekbench 7, Pixel 11 Pro XL scores ~2,112 single / 5,196 multi.
     </figcaption>
   </figure>
 
@@ -517,11 +493,11 @@
 
   <p>
     Writing this out, something clicked for me. The Pixel was never the "people's phone." Google's marketing stays weirdly quiet, the hardware is a total sleeper, and average shoppers rarely feel tribal loyalty toward it. Everyone argues Samsung vs. Apple at the dinner table while Google sits in the corner doing its own thing. Without even trying, Google built a fanbase that looks eerily like the Lenovo (formerly IBM) ThinkPad cult.
-    <a class="skip-pill" href="#thinkpad-cult">Jump to the ThinkPad cult section ↓</a>
+    <a class="skip-link" href="#thinkpad-cult">[jump to ThinkPad cult ↓]</a>
   </p>
 
   <figure>
-    <div class="chart-card">
+    <div class="figure-flat">
       <div class="chart-title">Battery Endurance Comparison (Hours)</div>
       <div class="chart-sub">5G web browsing at 150 nits (Tom's Guide) + GSMArena active use score · Sources: <a href="https://www.tomsguide.com/phones/iphones/iphone-17-battery-life-results-are-in-how-do-the-new-iphones-compare-to-other-flagships" target="_blank" rel="noopener">Tom's Guide</a>, <a href="https://www.slashgear.com/2268531/smartphones-better-battery-life-than-google-pixel-11/" target="_blank" rel="noopener">SlashGear / GSMArena</a></div>
       <svg class="chart-svg" viewBox="0 0 680 178" role="img" aria-label="Battery life comparison bar chart showing Pixel 11 Pro XL, iPhone 17 Pro, Pixel 10 Pro, and iPhone 17">
@@ -552,22 +528,22 @@
       </svg>
     </div>
     <figcaption>
-      Ditching the Samsung Exynos modem for MediaTek's M90 plus the 5,115 mAh battery finally fixed Pixel standby and 5G drain.<a class="cite" href="#src-6">[6]</a><a class="cite" href="#src-7">[7]</a>
+      Ditching the Samsung Exynos modem for MediaTek's M90 plus the 5,115 mAh battery finally fixed Pixel standby and 5G drain.
     </figcaption>
   </figure>
 
   <h2 id="tpu-npu">TPU / NPU &amp; Running Local Models</h2>
 
   <p>
-    When I said the internal hardware is the best part of this phone, the TPU is what I meant. Google sits in a league of its own in consumer mobile AI silicon. Apple's Neural Engine is fast, sure, yet Google pairs its 5th-generation TPU (+50% compute over Tensor G5) with 16GB of LPDDR5X RAM and Arm's SME/SME2 matrix extensions.<a class="cite" href="#src-4">[4]</a><a class="cite" href="#src-5">[5]</a>
+    When I said the internal hardware is the best part of this phone, the TPU is what I meant. Google sits in a league of its own in consumer mobile AI silicon. Apple's Neural Engine is fast, sure, yet Google pairs its 5th-generation TPU (+50% compute over Tensor G5) with 16GB of LPDDR5X RAM and Arm's SME/SME2 matrix extensions.
   </p>
 
   <p>
-    Even better is Google's willingness to open up the developer stack instead of locking the accelerator behind private first-party APIs. With <a href="https://developers.google.com/edge/litert-lm/overview" target="_blank" rel="noopener">LiteRT</a> (formerly TensorFlow Lite) and the Google AI Edge toolchain, you can pull quantized Gemma or EmbeddingGemma weights straight onto the phone and run local inference offline without touching a cloud endpoint.<a class="cite" href="#src-8">[8]</a> That extra 4GB of headroom on the 16GB model matters immediately when you load a 4B-parameter quantized model alongside normal Android background apps and the OS refuses to kill your session mid-prompt.
+    Even better is Google's willingness to open up the developer stack instead of locking the accelerator behind private first-party APIs. With <a href="https://developers.google.com/edge/litert-lm/overview" target="_blank" rel="noopener">LiteRT</a> (formerly TensorFlow Lite) and the Google AI Edge toolchain, you can pull quantized Gemma or EmbeddingGemma weights straight onto the phone and run local inference offline without touching a cloud endpoint. That extra 4GB of headroom on the 16GB model matters immediately when you load a 4B-parameter quantized model alongside normal Android background apps and the OS refuses to kill your session mid-prompt.
   </p>
 
   <p>
-    Combine that with a factory-unlocked bootloader. Toggle OEM unlocking in developer options, and you own the computer in your pocket. Experimental <a href="https://www.notebookcheck.net/Pixel-11-series-gets-experimental-GrapheneOS-support-four-months-after-launch.1478506.0.html" target="_blank" rel="noopener">GrapheneOS builds</a> already exist for the Pixel 11 series (codename <code>kodiak</code>) with hardware Memory Tagging Extension (MTE) and Titan M3 verified boot support.<a class="cite" href="#src-9">[9]</a> Try doing that on a US-market Snapdragon Samsung or an iPhone.
+    Combine that with a factory-unlocked bootloader. Toggle OEM unlocking in developer options, and you own the computer in your pocket. Experimental <a href="https://www.notebookcheck.net/Pixel-11-series-gets-experimental-GrapheneOS-support-four-months-after-launch.1478506.0.html" target="_blank" rel="noopener">GrapheneOS builds</a> already exist for the Pixel 11 series (codename <code>kodiak</code>) with hardware Memory Tagging Extension (MTE) and Titan M3 verified boot support. Try doing that on a US-market Snapdragon Samsung or an iPhone.
   </p>
 
   <div class="data-table-wrap">
@@ -626,7 +602,7 @@
   </p>
 
   <p>
-    Having that safety net lets Google take weird risks and build for niche users who would never get a single slide in an Apple R&amp;D meeting. Funny enough, those are the exact same tech nerds who make up the ThinkPad cult. The overlap is uncanny. Both camps care about longevity over hype, and while a phone is never as modular as a laptop, Google keeps official battery and part replacements surprisingly open through <a href="https://www.ifixit.com/Parts/Google_Phone" target="_blank" rel="noopener">iFixit</a>.<a class="cite" href="#src-10">[10]</a> Add lenient firmware and an unlockable bootloader on top, and you immediately pull in custom Android builders, Linux tinkerers, and security heads running GrapheneOS.<a class="cite" href="#src-9">[9]</a>
+    Having that safety net lets Google take weird risks and build for niche users who would never get a single slide in an Apple R&amp;D meeting. Funny enough, those are the exact same tech nerds who make up the ThinkPad cult. The overlap is uncanny. Both camps care about longevity over hype, and while a phone is never as modular as a laptop, Google keeps official battery and part replacements surprisingly open through <a href="https://www.ifixit.com/Parts/Google_Phone" target="_blank" rel="noopener">iFixit</a>. Add lenient firmware and an unlockable bootloader on top, and you immediately pull in custom Android builders, Linux tinkerers, and security heads running GrapheneOS.
   </p>
 
   <p>
@@ -634,7 +610,7 @@
   </p>
 
   <p>
-    You pay $800 on a launch promo, get 16GB of RAM, 512GB of storage, a two-day battery, seven years of Android updates, and zero bloatware.<a class="cite" href="#src-1">[1]</a> Hard deal to argue with, even if the spec-sheet warriors on YouTube keep telling everyone to skip it.
+    You pay $800 on a launch promo, get 16GB of RAM, 512GB of storage, a two-day battery, seven years of Android updates, and zero bloatware. Hard deal to argue with, even if the spec-sheet warriors on YouTube keep telling everyone to skip it.
   </p>
 
   <h2 id="sources">Sources &amp; Citations</h2>

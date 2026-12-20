@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>vert.study - The Dead Ancestors of the Basque Language</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/images/logo.jpg">
+  <link rel="stylesheet" href="assets/css/global.css">
+
+  <script>
+    function applyTheme() {
+      let savedTheme = null
+      try {
+        savedTheme = localStorage.getItem('dark')
+      } catch (e) {}
+      const meta = document.querySelector('meta[name=theme-color]')
+      if (savedTheme !== null) {
+        if (savedTheme === 'true') {
+          document.documentElement.classList.add('dark')
+          meta.setAttribute('content', '#0c0c0e')
+        } else {
+          document.documentElement.classList.remove('dark')
+          meta.setAttribute('content', '#f4f1ea')
+        }
+      } else {
+        document.documentElement.classList.add('dark')
+        meta.setAttribute('content', '#0c0c0e')
+      }
+    }
+    applyTheme()
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    h2[id] {
+      scroll-margin-top: 72px;
+    }
+
+    .post-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin: -10px 0 24px;
+      font-family: var(--font-family-mono), monospace;
+      font-size: 12.5px;
+      color: var(--c-text-3);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: var(--radius);
+      background: var(--c-green-soft);
+      color: var(--c-green-1);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    .abstract-box {
+      margin: 0 0 28px;
+      padding: 2px 0 2px 16px;
+      background: transparent;
+      border-left: 2px solid var(--c-divider);
+    }
+
+    .abstract-label {
+      font-family: var(--font-family-mono), monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--c-text-3);
+      margin-bottom: 6px;
+    }
+
+    .abstract-box p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--c-text-2);
+    }
+
+    .figure-flat {
+      width: 100%;
+      padding: 16px 0 12px;
+      border-top: 1px solid var(--c-divider);
+      border-bottom: 1px solid var(--c-divider);
+    }
+
+    .stele-wrap {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 0;
+      border-top: 1px solid var(--c-divider);
+      border-bottom: 1px solid var(--c-divider);
+    }
+
+    .stele-wrap img {
+      max-height: 380px;
+      width: auto;
+      max-width: 100%;
+      display: block;
+    }
+
+    .chart-title {
+      font-family: var(--font-family-mono), monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--c-text-1);
+      margin-bottom: 4px;
+    }
+
+    .chart-sub {
+      font-size: 13px;
+      color: var(--c-text-3);
+      margin-bottom: 16px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 20px 0 28px;
+      border-top: 1px solid var(--c-divider);
+      border-bottom: 1px solid var(--c-divider);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--c-divider);
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table th {
+      font-family: var(--font-family-mono), monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--c-text-3);
+      background: transparent;
+    }
+
+    .data-table td {
+      color: var(--c-text-2);
+    }
+
+    .data-table td strong {
+      color: var(--c-text-1);
+      font-family: var(--font-family-mono), monospace;
+      font-size: 13px;
+    }
+
+    .sources-list {
+      list-style: decimal;
+      padding-left: 1.4rem;
+      margin: 14px 0 0;
+    }
+
+    .sources-list li {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--c-text-2);
+      margin-top: 8px;
+    }
+
+    .post-meta-bar {
+      margin-inline: auto;
+      margin-top: 40px;
+      margin-bottom: 40px;
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      padding-inline: var(--main-padding);
+      max-width: var(--max-width);
+      color: var(--c-text-2);
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="nav-container">
+  <nav>
+    <div class="nav-title">
+      <a href="index.html">Michael</a>
+    </div>
+
+    <div class="nav-menu nav-mobile">
+      <div class="nav-element">
+        <button class="dark-toggle" role="switch" aria-label="Toggle dark mode">
+          <span class="dark-toggle__check">
+            <span class="dark-toggle__icon">
+              <svg class="sun" aria-hidden="true" focusable="false"><use xlink:href="#sun"></use></svg>
+              <svg class="moon" aria-hidden="true" focusable="false"><use xlink:href="#moon"></use></svg>
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="nav-element">
+        <a href="" class="hamburger-toggle" aria-label="Toggle menu">
+          <svg aria-hidden="true" focusable="false">
+            <use xlink:href="#menu"></use>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="nav-popup">
+      <a href="projects.html">projects</a>
+      <a href="blog.html">blog</a>
+      <a href="tech-yap.html">tech yap</a>
+      <a href="resume.html">resume</a>
+      <a href="https://github.com/Kashak213">github</a>
+    </div>
+
+    <div class="nav-menu nav-desktop">
+      <div class="nav-element">
+        <a href="projects.html">projects</a>
+        <a href="blog.html">blog</a>
+        <a href="tech-yap.html">tech yap</a>
+        <a href="resume.html">resume</a>
+        <div class="my-time" data-timezone="America/New_York" title="Time in my timezone (EST)" tabindex="0">
+          19:33
+        </div>
+      </div>
+      <div class="nav-element">
+        <button class="dark-toggle" role="switch" aria-label="Toggle dark mode">
+          <span class="dark-toggle__check">
+            <span class="dark-toggle__icon">
+              <svg class="sun" aria-hidden="true" focusable="false"><use xlink:href="#sun"></use></svg>
+              <svg class="moon" aria-hidden="true" focusable="false"><use xlink:href="#moon"></use></svg>
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="nav-element">
+        <a href="https://github.com/Kashak213" aria-label="GitHub" title="GitHub profile">
+          <svg aria-hidden="true" focusable="false">
+            <use xlink:href="#github"></use>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<main>
+  <h1>The Dead Ancestors of the Basque Language</h1>
+
+  <div class="post-header-meta">
+    <span>Dec 2026</span>
+    <span>·</span>
+    <span>Historical &amp; Comparative Linguistics</span>
+    <span class="status-badge">published</span>
+  </div>
+
+  <div class="abstract-box">
+    <div class="abstract-label">Abstract</div>
+    <p>
+      Basque (Euskara) is routinely introduced as Europe's lone surviving Paleolithic relic, an isolated holdout untouched by every migration since the Ice Age. Roman-era epigraphy and ancient DNA tell a far stranger story. Basque does have a documented extinct ancestor, Aquitanian, preserved in hundreds of personal and divine names carved into stone across southwestern France and northern Spain. More surprisingly, archaeogenetic transects from 2015 and 2019 show that Bronze Age Steppe migrants replaced nearly all male Y-chromosome lineages across Iberia around 2000 BCE, including among the ancestors of modern Basques. This essay argues that Basque survived through an unusual demographic reversal: genetic turnover without language replacement, followed by an Iron Age social boundary that shielded the western Pyrenees from later Roman, Germanic, and North African admixture while its closest linguistic neighbors disappeared.
+    </p>
+  </div>
+
+  <h2 id="myth">1. The Myth of the Untouched Isolate</h2>
+
+  <p>
+    Walk into any introductory linguistics lecture and Basque gets brought up in the first week as Europe's ultimate linguistic mystery. Surrounded by Romance languages descended from Latin, Euskara has no living relatives anywhere on Earth. That isolation made it an easy magnet for romantic origin myths. For decades, popular history painted the Basques as direct, unmixed Ice Age cave painters who retreated into the Pyrenees and never let anyone else in.
+  </p>
+
+  <p>
+    That tidy story falls apart once you put two lines of evidence next to each other: Roman-era stone carvings and ancient Iberian genomes. Basque was never completely alone in antiquity, and its speakers were never sealed off from Bronze Age Europe. Instead, Basque is the last survivor of a small western Pyrenean family whose other branches died out under Romanization, and whose speakers absorbed a massive Steppe genetic wave around 2000 BCE without abandoning their pre-Indo-European tongue.
+  </p>
+
+  <h2 id="aquitanian">2. Aquitanian: The Ancestor Carved in Roman Stone</h2>
+
+  <p>
+    When linguists call Basque a language isolate, they mean it has no living sisters. In antiquity, it had a clear documented ancestor or close sister language called <strong>Aquitanian</strong>. Between the first and third centuries CE, people living between the Garonne River and the Pyrenees commissioned Latin funerary steles and votive altars to local gods. The surrounding sentences were written in Latin, yet roughly 400 personal names and 70 divine names preserved on those stones are unmistakably early Basque.
+  </p>
+
+  <p>
+    Building on Koldo Mitxelena's foundational reconstruction, epigrapher Joaquin Gorrochategui cataloged this corpus in <em>Onomastica indigena de Aquitania</em> and proved regular phonological matches between Roman-era Aquitanian and medieval Basque. One of the clearest pieces of physical evidence sits in Navarre on the Roman-era <strong>Lerga stele</strong>, which records the name <code>UMME SAHAR</code>, matching modern Basque <em>ume</em> ("child") and <em>zahar</em> ("old" or "elder").
+  </p>
+
+  <figure>
+    <div class="stele-wrap">
+      <img src="assets/images/linguistics/lerga-stele-umme-sahar.jpg" alt="Roman-era Lerga funerary stele from Navarre inscribed with the Aquitanian name UMME SAHAR">
+    </div>
+    <figcaption>
+      The Lerga stele (Navarre, 2nd-3rd century CE) bearing the Aquitanian name <code>UMME SAHAR</code> (cf. Basque <em>ume zahar</em>). Photograph via <a href="https://commons.wikimedia.org/wiki/File:UMMESAHARF.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.
+    </figcaption>
+  </figure>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Aquitanian Form (1st-3rd c. CE)</th>
+          <th>Modern Basque Cognate</th>
+          <th>Gloss</th>
+          <th>Historical Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CISSON / GISON</strong></td>
+          <td><em>gizon</em></td>
+          <td>man</td>
+          <td>Shows early voicing of initial stops between Aquitanian and modern Euskara.</td>
+        </tr>
+        <tr>
+          <td><strong>NESCATO</strong></td>
+          <td><em>neska</em></td>
+          <td>girl / young woman</td>
+          <td>Preserves the diminutive suffix <code>-to</code> still productive in Basque.</td>
+        </tr>
+        <tr>
+          <td><strong>ANDERE</strong></td>
+          <td><em>andere</em></td>
+          <td>woman / lady</td>
+          <td>Direct lexical match across 1,800+ years with minimal phonetic drift.</td>
+        </tr>
+        <tr>
+          <td><strong>SEMBE</strong></td>
+          <td><em>seme</em></td>
+          <td>son</td>
+          <td>Demonstrates cluster simplification (<code>-mb-</code> &gt; <code>-m-</code>) predicted by Mitxelena.</td>
+        </tr>
+        <tr>
+          <td><strong>SAHAR</strong></td>
+          <td><em>zahar</em></td>
+          <td>old</td>
+          <td>Attested on the Lerga stele alongside <code>UMME</code> (<em>ume</em>, "child").</td>
+        </tr>
+        <tr>
+          <td><strong>BELEX / BELES</strong></td>
+          <td><em>beltz</em></td>
+          <td>black</td>
+          <td>Frequent element in Aquitanian personal names and Pyrenean theonyms.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Going even deeper than Roman stone, linguist Joseba Lakarra applied internal reconstruction to strip away later prefixes and compounds, modeling <strong>Pre-Proto-Basque</strong> as a largely monosyllabic CVC root system. That work matters because it proves Basque changed substantially over time rather than sitting frozen since the Stone Age. North of the Pyrenees, Aquitanian eventually yielded to Latin and became the substrate beneath Gascon Occitan, leaving behind its phonological ghosts (such as Gascon turning Latin initial <code>f-</code> into <code>h-</code>, mirroring Basque). South of the mountains, its sister survived.
+  </p>
+
+  <h2 id="false-cousins">3. False Cousins: Iberian, Caucasian, and the Vasconic Myth</h2>
+
+  <p>
+    Once you know Basque had an extinct sister in Aquitaine, it is tempting to start connecting every ancient Mediterranean language to it. Two theories keep resurfacing in popular writing: the <strong>Vasco-Iberian hypothesis</strong> (linking Basque to the extinct Iberian language of eastern Spain) and Theo Vennemann's <strong>Vasconic substrate hypothesis</strong> (claiming a giant Basque-related family once covered most of prehistoric Western Europe).
+  </p>
+
+  <p>
+    Both collapse under the comparative method, a point the late Larry Trask hammered home throughout <em>The History of Basque</em>. Once Manuel Gomez-Moreno deciphered the Iberian script in the 1920s, scholars could finally read Iberian inscriptions aloud. Basque could not translate them. Iberian and Basque do share superficial phonetic habits and a few possible numeral or suffix look-alikes, which points to a long-running <em>Sprachbund</em> (neighbors borrowing habits over centuries of contact) rather than a shared ancestor.
+  </p>
+
+  <p>
+    The same methodological trap ruined attempts to tie Basque to Georgian and other Caucasian languages on the basis of <strong>ergativity</strong>. Basque marks the agent of a transitive verb with the ergative suffix <code>-k</code> while leaving both the transitive object and the intransitive subject unmarked in the absolutive. Sharing ergative alignment proves nothing about family descent. Mayan, Dyirbal, and Inuit are ergative too, and nobody argues they migrated out of Bilbao. Likewise, Vennemann's claim that European river names and French base-20 counting (<em>quatre-vingts</em>) prove a pan-European Vasconic empire relies on cherry-picked place names without regular sound correspondences.
+  </p>
+
+  <h2 id="steppe-paradox">4. The Steppe Paradox: Genetic Turnover Without Language Death</h2>
+
+  <p>
+    If linguistics trimmed away Basque's imaginary cousins, ancient DNA delivered the real plot twist. In 2015, Torsten Gunther and colleagues published genomes from the El Portalon cave at Atapuerca in <em>PNAS</em>, showing that modern Basques align closely with early Iberian Neolithic farmers mixed with local hunter-gatherers, killing the Paleolithic-purity myth outright.
+  </p>
+
+  <p>
+    Four years later, Inigo Olalde and colleagues published a landmark 2019 transect of 271 ancient Iberian genomes in <em>Science</em>. Around 2000 BCE, Bronze Age migrants carrying Pontic-Caspian Steppe ancestry swept across the peninsula, replacing roughly 40 percent of overall Iberian ancestry and nearly 100 percent of local male Y-chromosome lineages with Steppe-derived R1b-M269. That wave did not skip the Basque Country. Modern Basques carry Steppe ancestry and overwhelming R1b-M269 paternal lines just like their Iron Age Iberian neighbors.
+  </p>
+
+  <figure>
+    <div class="figure-flat">
+      <div class="chart-title">The Basque Demographic Reversal (Neolithic to Historical Era)</div>
+      <div class="chart-sub">Comparing genetic turnover against language survival in the western Pyrenees · Sources: Gunther et al. (2015, PNAS), Olalde et al. (2019, Science)</div>
+      <svg class="chart-svg" viewBox="0 0 700 176" role="img" aria-label="Timeline schematic showing Neolithic foundation, 2000 BCE Bronze Age Steppe Y-chromosome replacement with Proto-Basque retention, and Iron Age isolation">
+        <line x1="0" y1="36" x2="700" y2="36" stroke="var(--c-divider)" stroke-width="1"/>
+        <line x1="234" y1="12" x2="234" y2="168" stroke="var(--c-divider)" stroke-width="1"/>
+        <line x1="468" y1="12" x2="468" y2="168" stroke="var(--c-divider)" stroke-width="1"/>
+
+        <!-- Stage 1 -->
+        <text x="4" y="26" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="11" font-weight="600">c. 5500-3500 BCE · NEOLITHIC</text>
+        <text x="4" y="58" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">Early Farmer Base</text>
+        <text x="4" y="78" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11">Atapuerca farmers + local</text>
+        <text x="4" y="95" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11">Iberian hunter-gatherers.</text>
+        <text x="4" y="122" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10.5">Language: Pre-Indo-European</text>
+        <text x="4" y="138" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10.5">local Iberian varieties</text>
+
+        <!-- Stage 2 -->
+        <text x="248" y="26" fill="var(--c-red-1)" font-family="ui-monospace, monospace" font-size="11" font-weight="600">c. 2000 BCE · BRONZE AGE</text>
+        <text x="248" y="58" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">The Steppe Reversal</text>
+        <text x="248" y="78" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11">~40% genome turnover;</text>
+        <text x="248" y="95" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11">~100% male Y-DNA -&gt; R1b.</text>
+        <text x="248" y="122" fill="var(--c-green-1)" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">Language: Proto-Basque</text>
+        <text x="248" y="138" fill="var(--c-green-1)" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">SURVIVES male turnover</text>
+
+        <!-- Stage 3 -->
+        <text x="482" y="26" fill="var(--c-brand-1)" font-family="ui-monospace, monospace" font-size="11" font-weight="600">IRON AGE -> PRESENT</text>
+        <text x="482" y="58" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">The Social Freeze</text>
+        <text x="482" y="78" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11">Basques stay Iron Age-like;</text>
+        <text x="482" y="95" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11">rest of Iberia mixes with</text>
+        <text x="482" y="112" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11">Roman &amp; N. African lines.</text>
+        <text x="482" y="138" fill="var(--c-text-3)" font-family="ui-monospace, monospace" font-size="10.5">Aquitanian dies; Euskara lives</text>
+      </svg>
+    </div>
+    <figcaption>
+      Steppe pastoralists transformed Iberian paternal genetics, yet local maternal transmission and Iron Age endogamy kept Proto-Basque alive in the western Pyrenees.
+    </figcaption>
+  </figure>
+
+  <p>
+    Pause on that paradox for a second. Everywhere else in Western Europe, the arrival of Steppe R1b males coincided with the triumph of Indo-European languages (Celtic, Italic, Germanic). In the western Pyrenees, the genetic overhaul happened anyway, yet the incoming men's Indo-European speech vanished within a few generations while children kept learning their mothers' Pre-Proto-Basque language.
+  </p>
+
+  <p>
+    Then came the second act. Olalde's data shows that modern Basques look genetically like a snapshot of a normal Iron Age Iberian population. While southern, central, and coastal Iberia absorbed major waves of Roman, Eastern Mediterranean, Visigothic, and North African gene flow over the next two thousand years, the Basque region stayed largely sealed off. Language became its own border wall. Keeping Euskara alive discouraged out-marriage with Latinized plains populations, and that endogamy in turn protected the language from the fate that erased Aquitanian north of the mountains and Iberian along the Mediterranean coast.
+  </p>
+
+  <h2 id="references">References</h2>
+  <ol class="sources-list">
+    <li id="src-1">Gorrochategui, Joaquin (2024). "The Relationship between Aquitanian and Basque: Achievements and Challenges of the Comparative Method in a Context of Poor Documentation." Cambridge University Press. <a href="https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/9EB6514ED397F9F107DF53036B83C842/9781474488143c6_p105-129_CBO.pdf/relationship_between_aquitanian_and_basque_achievements_and_challenges_of_the_comparative_method_in_a_context_of_poor_documentation.pdf" target="_blank" rel="noopener">Cambridge Core PDF</a>.</li>
+    <li id="src-2">Lakarra, Joseba A. (1995). "Reconstructing the Pre-Proto-Basque Root." In Hualde, Lakarra, &amp; Trask (eds.), <em>Towards a History of the Basque Language</em>, John Benjamins. <a href="https://benjamins.com/catalog/cilt.131.08lak" target="_blank" rel="noopener">John Benjamins Catalog</a>.</li>
+    <li id="src-3">Trask, R. L. (1997). <em>The History of Basque</em>. London: Routledge. Summary of Aquitanian epigraphy and comparative critiques via <a href="https://en.wikipedia.org/wiki/Aquitanian_language" target="_blank" rel="noopener">Aquitanian Language Corpus</a> and <a href="https://en.wikipedia.org/wiki/Proto-Basque_language" target="_blank" rel="noopener">Proto-Basque Reconstruction</a>.</li>
+    <li id="src-4">Critique of the Vasconic substrate hypothesis and Vasco-Iberian proposals. Overview via <a href="https://en.wikipedia.org/wiki/Vasconic_substrate_hypothesis" target="_blank" rel="noopener">Vasconic Substrate Scholarship</a>.</li>
+    <li id="src-5">Gunther, Torsten, et al. (2015). "Ancient genomes link early farmers from Atapuerca in Spain to modern-day Basques." <em>PNAS</em> 112(38): 11917-11922. <a href="https://www.pnas.org/doi/10.1073/pnas.1509851112" target="_blank" rel="noopener">PNAS DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/26351665/" target="_blank" rel="noopener">PubMed</a>.</li>
+    <li id="src-6">Olalde, Inigo, et al. (2019). "The genomic history of the Iberian Peninsula over the past 8000 years." <em>Science</em> 363(6432): 1230-1234. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6436108/" target="_blank" rel="noopener">PubMed Central (PMC6436108)</a>.</li>
+    <li id="src-7">Lerga funerary stele photograph (<code>UMME SAHAR</code>): <a href="https://commons.wikimedia.org/wiki/File:UMMESAHARF.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</li>
+  </ol>
+</main>
+
+<div class="post-meta-bar">
+  <div>December 2026 · <a href="linguistics.html">← all linguistics papers</a></div>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <div>© 2026 Michael</div>
+    <div style="font-family: Tahoma, sans-serif">
+      <span style="font-size: 8px" title="Page generation time">
+        0.006 sec,
+      </span>
+      <span style="font-size: 8px" title="Unique page views">
+        #3
+      </span>
+    </div>
+  </div>
+</footer>
+
+<svg style="display: none" aria-hidden="true" focusable="false">
+  <symbol id="sun" viewBox="0 0 24 24">
+    <path d="M12,18c-3.3,0-6-2.7-6-6s2.7-6,6-6s6,2.7,6,6S15.3,18,12,18zM12,8c-2.2,0-4,1.8-4,4c0,2.2,1.8,4,4,4c2.2,0,4-1.8,4-4C16,9.8,14.2,8,12,8z"></path>
+    <path d="M12,4c-0.6,0-1-0.4-1-1V1c0-0.6,0.4-1,1-1s1,0.4,1,1v2C13,3.6,12.6,4,12,4z"></path>
+    <path d="M12,24c-0.6,0-1-0.4-1-1v-2c0-0.6,0.4-1,1-1s1,0.4,1,1v2C13,23.6,12.6,24,12,24z"></path>
+    <path d="M5.6,6.6c-0.3,0-0.5-0.1-0.7-0.3L3.5,4.9c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l1.4,1.4c0.4,0.4,0.4,1,0,1.4C6.2,6.5,5.9,6.6,5.6,6.6z"></path>
+    <path d="M19.8,20.8c-0.3,0-0.5-0.1-0.7-0.3l-1.4-1.4c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l1.4,1.4c0.4,0.4,0.4,1,0,1.4C20.3,20.7,20,20.8,19.8,20.8z"></path>
+    <path d="M3,13H1c-0.6,0-1-0.4-1-1s0.4-1,1-1h2c0.6,0,1,0.4,1,1S3.6,13,3,13z"></path>
+    <path d="M23,13h-2c-0.6,0-1-0.4-1-1s0.4-1,1-1h2c0.6,0,1,0.4,1,1S23.6,13,23,13z"></path>
+    <path d="M4.2,20.8c-0.3,0-0.5-0.1-0.7-0.3c-0.4-0.4-0.4-1,0-1.4l1.4-1.4c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-1.4,1.4C4.7,20.7,4.5,20.8,4.2,20.8z"></path>
+    <path d="M18.4,6.6c-0.3,0-0.5-0.1-0.7-0.3c-0.4-0.4-0.4-1,0-1.4l1.4-1.4c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-1.4,1.4C18.9,6.5,18.6,6.6,18.4,6.6z"></path>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 24 24">
+    <path d="M12.1,22c-0.3,0-0.6,0-0.9,0c-5.5-0.5-9.5-5.4-9-10.9c0.4-4.8,4.2-8.6,9-9c0.4,0,0.8,0.2,1,0.5c0.2,0.3,0.2,0.8-0.1,1.1c-2,2.7-1.4,6.4,1.3,8.4c2.1,1.6,5,1.6,7.1,0c0.3-0.2,0.7-0.3,1.1-0.1c0.3,0.2,0.5,0.6,0.5,1c-0.2,2.7-1.5,5.1-3.6,6.8C16.6,21.2,14.4,22,12.1,22zM9.3,4.4c-2.9,1-5,3.6-5.2,6.8c-0.4,4.4,2.8,8.3,7.2,8.7c2.1,0.2,4.2-0.4,5.8-1.8c1.1-0.9,1.9-2.1,2.4-3.4c-2.5,0.9-5.3,0.5-7.5-1.1C9.2,11.4,8.1,7.7,9.3,4.4z"></path>
+  </symbol>
+  <symbol id="github" viewBox="0 0 24 24">
+    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+  </symbol>
+  <symbol id="menu" viewBox="0 0 24 24">
+    <path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path>
+  </symbol>
+</svg>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

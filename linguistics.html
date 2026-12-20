@@ -134,6 +134,16 @@
       color: var(--c-amber-1);
     }
 
+    .sticker .status-pill.is-published {
+      background: var(--c-green-soft);
+      color: var(--c-green-1);
+    }
+
+    a.sticker:hover {
+      border-color: var(--lang);
+      text-decoration: none;
+    }
+
     .sticker .pin {
       display: none;
     }
@@ -225,30 +235,30 @@
 <main>
   <div class="page-head">
     <h1>Linguistics Papers</h1>
-    <div class="page-counts">2 papers · in progress</div>
+    <div class="page-counts">2 papers · 2 published</div>
   </div>
 
   <h3 class="section-h">Historical &amp; Comparative Linguistics</h3>
   <div class="wall small">
-    <div id="basque" class="sticker" style="--tilt: -1.2deg; --lang: #e0575b;">
+    <a id="basque" class="sticker" href="basque-ancestors.html" style="--tilt: -1.2deg; --lang: #e0575b;">
       <span class="pin" aria-hidden="true"></span>
       <h2>The dead ancestors of the Basque language</h2>
-      <p>Paper &amp; research notes coming soon...</p>
+      <p style="font-style: normal; color: var(--c-text-2);">Aquitanian stone inscriptions, false Iberian cousins, and the Bronze Age Steppe genetic reversal.</p>
       <div class="meta">
         <span class="lang"><span class="dot"></span>Historical Linguistics</span>
-        <span class="status-pill">in progress</span>
+        <span class="status-pill is-published">published</span>
       </div>
-    </div>
+    </a>
 
-    <div id="finno-uralic" class="sticker" style="--tilt: 1.2deg; --lang: #5672cd;">
+    <a id="finno-uralic" class="sticker" href="finno-uralic.html" style="--tilt: 1.2deg; --lang: #5672cd;">
       <span class="pin" aria-hidden="true"></span>
       <h2>Tracing the routes of spread of the Finno Uralic linguistic family</h2>
-      <p>Paper &amp; research notes coming soon...</p>
+      <p style="font-style: normal; color: var(--c-text-2);">Riverine portability, the 2200 BCE Seima-Turbino dispersal, lexical stratigraphy, and spatial case expansion.</p>
       <div class="meta">
         <span class="lang"><span class="dot"></span>Historical Linguistics</span>
-        <span class="status-pill">in progress</span>
+        <span class="status-pill is-published">published</span>
       </div>
-    </div>
+    </a>
   </div>
 </main>
 

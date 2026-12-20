@@ -1,0 +1,491 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>vert.study - Tracing the Routes of Spread of the Finno-Uralic Linguistic Family</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/images/logo.jpg">
+  <link rel="stylesheet" href="assets/css/global.css">
+
+  <script>
+    function applyTheme() {
+      let savedTheme = null
+      try {
+        savedTheme = localStorage.getItem('dark')
+      } catch (e) {}
+      const meta = document.querySelector('meta[name=theme-color]')
+      if (savedTheme !== null) {
+        if (savedTheme === 'true') {
+          document.documentElement.classList.add('dark')
+          meta.setAttribute('content', '#0c0c0e')
+        } else {
+          document.documentElement.classList.remove('dark')
+          meta.setAttribute('content', '#f4f1ea')
+        }
+      } else {
+        document.documentElement.classList.add('dark')
+        meta.setAttribute('content', '#0c0c0e')
+      }
+    }
+    applyTheme()
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    h2[id] {
+      scroll-margin-top: 72px;
+    }
+
+    .post-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin: -10px 0 24px;
+      font-family: var(--font-family-mono), monospace;
+      font-size: 12.5px;
+      color: var(--c-text-3);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: var(--radius);
+      background: var(--c-green-soft);
+      color: var(--c-green-1);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    .abstract-box {
+      margin: 0 0 28px;
+      padding: 2px 0 2px 16px;
+      background: transparent;
+      border-left: 2px solid var(--c-divider);
+    }
+
+    .abstract-label {
+      font-family: var(--font-family-mono), monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--c-text-3);
+      margin-bottom: 6px;
+    }
+
+    .abstract-box p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--c-text-2);
+    }
+
+    .map-frame {
+      width: 100%;
+      padding: 12px 0;
+      border-top: 1px solid var(--c-divider);
+      border-bottom: 1px solid var(--c-divider);
+    }
+
+    .map-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .figure-flat {
+      width: 100%;
+      padding: 16px 0 12px;
+      border-top: 1px solid var(--c-divider);
+      border-bottom: 1px solid var(--c-divider);
+    }
+
+    .chart-title {
+      font-family: var(--font-family-mono), monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--c-text-1);
+      margin-bottom: 4px;
+    }
+
+    .chart-sub {
+      font-size: 13px;
+      color: var(--c-text-3);
+      margin-bottom: 16px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 20px 0 28px;
+      border-top: 1px solid var(--c-divider);
+      border-bottom: 1px solid var(--c-divider);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 10px 12px 10px 0;
+      border-bottom: 1px solid var(--c-divider);
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table th {
+      font-family: var(--font-family-mono), monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--c-text-3);
+      background: transparent;
+    }
+
+    .data-table td {
+      color: var(--c-text-2);
+    }
+
+    .data-table td strong {
+      color: var(--c-text-1);
+      font-family: var(--font-family-mono), monospace;
+      font-size: 13px;
+    }
+
+.sources-list {
+      list-style: decimal;
+      padding-left: 1.4rem;
+      margin: 14px 0 0;
+    }
+
+    .sources-list li {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--c-text-2);
+      margin-top: 8px;
+    }
+
+    .post-meta-bar {
+      margin-inline: auto;
+      margin-top: 40px;
+      margin-bottom: 40px;
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      padding-inline: var(--main-padding);
+      max-width: var(--max-width);
+      color: var(--c-text-2);
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="nav-container">
+  <nav>
+    <div class="nav-title">
+      <a href="index.html">Michael</a>
+    </div>
+
+    <div class="nav-menu nav-mobile">
+      <div class="nav-element">
+        <button class="dark-toggle" role="switch" aria-label="Toggle dark mode">
+          <span class="dark-toggle__check">
+            <span class="dark-toggle__icon">
+              <svg class="sun" aria-hidden="true" focusable="false"><use xlink:href="#sun"></use></svg>
+              <svg class="moon" aria-hidden="true" focusable="false"><use xlink:href="#moon"></use></svg>
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="nav-element">
+        <a href="" class="hamburger-toggle" aria-label="Toggle menu">
+          <svg aria-hidden="true" focusable="false">
+            <use xlink:href="#menu"></use>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="nav-popup">
+      <a href="projects.html">projects</a>
+      <a href="blog.html">blog</a>
+      <a href="tech-yap.html">tech yap</a>
+      <a href="resume.html">resume</a>
+      <a href="https://github.com/Kashak213">github</a>
+    </div>
+
+    <div class="nav-menu nav-desktop">
+      <div class="nav-element">
+        <a href="projects.html">projects</a>
+        <a href="blog.html">blog</a>
+        <a href="tech-yap.html">tech yap</a>
+        <a href="resume.html">resume</a>
+        <div class="my-time" data-timezone="America/New_York" title="Time in my timezone (EST)" tabindex="0">
+          19:33
+        </div>
+      </div>
+      <div class="nav-element">
+        <button class="dark-toggle" role="switch" aria-label="Toggle dark mode">
+          <span class="dark-toggle__check">
+            <span class="dark-toggle__icon">
+              <svg class="sun" aria-hidden="true" focusable="false"><use xlink:href="#sun"></use></svg>
+              <svg class="moon" aria-hidden="true" focusable="false"><use xlink:href="#moon"></use></svg>
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="nav-element">
+        <a href="https://github.com/Kashak213" aria-label="GitHub" title="GitHub profile">
+          <svg aria-hidden="true" focusable="false">
+            <use xlink:href="#github"></use>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<main>
+  <h1>Tracing the Routes of Spread of the Finno-Uralic Linguistic Family</h1>
+
+  <div class="post-header-meta">
+    <span>Dec 2026</span>
+    <span>·</span>
+    <span>Historical &amp; Comparative Linguistics</span>
+    <span class="status-badge">published</span>
+  </div>
+
+  <div class="abstract-box">
+    <div class="abstract-label">Abstract</div>
+    <p>
+      Most popular accounts of linguistic expansion focus on literate empires whose stone inscriptions, logographic scripts, or knotted ledgers anchored their borders. The Finno-Uralic (Uralic) family followed an entirely different path. Spreading across more than 4,000 kilometers of Eurasian boreal forest, tundra, and river basins without an early native writing system or centralized state, its speakers carried their historical archive inside their grammar. This essay argues that Uralic expansion succeeded through two coupled mechanisms: Bronze Age riverine trade mobility triggered by the 4.2 ka BP climate disruption, and a structurally modular agglutinative morphology that absorbed foreign vocabulary in datable phonological layers while expanding its own spatial case system to match new physical environments.
+    </p>
+  </div>
+
+  <h2 id="intro">1. Beyond the Written Empires</h2>
+
+  <p>
+    The histories of the Finno-Uralic languages have pulled me in since I was a kid. Personal family details and heritage got me looking in the first place, yet what kept me reading was how quiet this corner of the linguistic world stays in mainstream history. Most of the popular attention goes to East Asian logographic traditions built out of Chinese characters or to the knotted <em>quipu</em> record-keeping systems of the Inca. Those systems deserve every bit of respect because they preserve centuries of statecraft in physical form. Still, focusing only on literate empires creates a blind spot.
+  </p>
+
+  <p>
+    When a culture writes on bronze, clay, or silk, historians can trace its borders by digging up tax rolls. Uralic speakers left almost no native texts until the Middle Ages. Yet their descendants ended up stretching from the fjords of northern Norway and the Carpathian Basin all the way to the Taymyr Peninsula in Arctic Siberia. How does an unwritten language family cross half a continent, split into roughly 35 to 40 living languages across radically different biomes, and keep a recognizable grammatical skeleton intact for over four millennia?
+  </p>
+
+  <p>
+    My thesis is straightforward. The absence of an imperial writing system forced the Uralic family to operate as an oral, network-based archive. Instead of standardizing through royal scribes, early Uralic spread through high-mobility river trade corridors during a Bronze Age ecological crisis, while its transparent suffix-stacking morphology acted like a modular container. Foreign loanwords stuck to the outside of the lexicon in clean chronological strata, letting modern linguists read prehistoric river crossings almost like tree rings, while the internal spatial case system expanded to map each branch's new terrain.
+  </p>
+
+  <h2 id="homeland">2. The Homeland Debate and the 2200 BCE Bottleneck</h2>
+
+  <p>
+    For over a century, historical linguists argued over where Proto-Uralic was spoken. Two main camps dominate the literature. Scholars working from paleobotanical vocabulary and early Indo-European contact layers, including Jaakko Hakkinen, place the homeland west of the Urals around the Volga and Kama river basins. Other specialists, such as Juha Janhunen, point further east into western or southern Siberia between the Ob and Yenisei rivers, arguing from broader Eurasian areal typology.
+  </p>
+
+  <p>
+    What changed the conversation in the last few years is moving away from the old "single tribe marching west" model. In a landmark 2022 study in <em>Diachronica</em>, Riho Grunthal, Juha Janhunen, Johanna Nichols, and colleagues linked the sudden dispersal of Proto-Uralic to the <strong>4.2 ka BP climate event</strong> around 2200 BCE. Severe aridification and cooling hit the Eurasian steppe hard, squeezing pastoralist economies while giving river-based hunter-fisher communities in the boreal forest zone a sudden demographic edge.
+  </p>
+
+  <p>
+    Right on top of that climate shock sits the <strong>Seima-Turbino transcultural phenomenon</strong> (roughly 2200 to 1600 BCE). Archaeologists track it through razor-sharp tin-bronze spearheads, socketed axes, and daggers appearing almost simultaneously from the Altai Mountains to Finland. Small, fast-moving guilds of boatmen, traders, and metallurgists carried this technology along the Ob, Irtysh, Kama, and Volga river highways far faster than Neolithic farming fronts ever expanded.
+  </p>
+
+  <figure>
+    <div class="map-frame">
+      <img src="assets/images/linguistics/uralic-distribution-map.png" alt="Historical geographic distribution of the Uralic languages across Northern Eurasia in the early 20th century">
+    </div>
+    <figcaption>
+      Geographic distribution of the Uralic language family (early 20th-century baseline), spanning Finnic, Sami, Mordvinic, Mari, Permic, Ugric, and Samoyedic branches. Map via <a href="https://commons.wikimedia.org/wiki/File:Uralic_languages_at_early_20th_century.png" target="_blank" rel="noopener">Wikimedia Commons</a>.
+    </figcaption>
+  </figure>
+
+  <p>
+    Look at the map above through that river-network lens and the fragmented geography of the family makes sense. Uralic sits in clusters along major northern watersheds and maritime edges, broken up by later Slavic and Turkic expansions. Earlier scholarship treated "Finno-Ugric" as one neat intermediate proto-language that broke off from Samoyedic, yet modern comparative work shows a flatter, rake-like breakup where Finnic, Sami, Mordvinic, Mari, Permic, Ugric, and Samoyedic peeled off rapidly along separate trade corridors.
+  </p>
+
+  <h2 id="stratigraphy">3. Lexical Stratigraphy: Reading Migrations Like Tree Rings</h2>
+
+  <p>
+    Here is where the comparison to written civilizations gets interesting. Chinese bronze inscriptions tell us directly which dynasty ruled which valley in 1000 BCE. Uralic has no bronze inscriptions, yet it preserves something just as precise: <strong>phonologically frozen loanword strata</strong>. Because sound changes in both donor and recipient languages occur in strict relative order, a borrowed word locks in the exact century and geographic neighborhood where two populations met.
+  </p>
+
+  <p>
+    Consider the earliest foreign layer in Uralic, borrowed from Proto-Indo-Iranian (the bronze-using steppe cultures of the Sintashta and Andronovo horizons). Words for core economic concepts like <em>hundred</em>, <em>bee/honey</em>, and <em>pig</em> entered Uralic before the family fully fractured, meaning early Uralic speakers lived directly adjacent to Indo-Iranian pastoralists near the southern Urals and forest-steppe edge. Later, as the western Finnic branch pushed toward the Baltic Sea, a completely separate layer of Proto-Baltic and then Proto-Germanic loans entered Finnic alone, missing Hungarian and Permic altogether.
+  </p>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Contact Stratum</th>
+          <th>Approx. Horizon</th>
+          <th>Donor Form &amp; Meaning</th>
+          <th>Uralic Reflexes</th>
+          <th>Geographic Signal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Proto-Indo-Iranian</strong></td>
+          <td>c. 2200-1700 BCE</td>
+          <td><code>*ćatám</code> ("hundred")<br><code>*médʰu</code> ("honey/mead")</td>
+          <td>Finnish <em>sata</em>, Hung. <em>szaz</em><br>Finnish <em>mesi</em>, Hung. <em>mez</em></td>
+          <td>Shared across western &amp; Ugric branches; anchors early steppe-forest border contact.</td>
+        </tr>
+        <tr>
+          <td><strong>Proto-Baltic</strong></td>
+          <td>c. 1500-500 BCE</td>
+          <td><code>*šaina-</code> ("hay")<br><code>*tilda-</code> ("bridge")</td>
+          <td>Finnish <em>heina</em>, Est. <em>hein</em><br>Finnish <em>silta</em>, Est. <em>sild</em></td>
+          <td>Absent in Ugric &amp; Permic; proves Finnic reached the eastern Baltic basin early.</td>
+        </tr>
+        <tr>
+          <td><strong>Proto-Germanic</strong></td>
+          <td>c. 500 BCE-300 CE</td>
+          <td><code>*kuningaz</code> ("king")<br><code>*gulþa</code> ("gold")</td>
+          <td>Finnish <em>kuningas</em><br>Finnish <em>kulta</em></td>
+          <td>Preserves archaic Germanic endings lost even in modern German and English.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Notice that last row. Finnish <em>kuningas</em> still carries the ancient Proto-Germanic nominative suffix <code>-as</code> (from <code>*-az</code>) that vanished from English (<em>king</em>), German (<em>Konig</em>), and Swedish (<em>konung</em>) over a thousand years ago. An unwritten northern forest language accidentally became a phonetic refrigerator for its literate neighbors. That single fact flips the old assumption that oral languages are fragile or historically blurry.
+  </p>
+
+  <h2 id="morphology">4. Morphological Portability and the Spatial Case Explosion</h2>
+
+  <p>
+    Borrowing hundreds of nouns from Indo-Iranian, Baltic, and Germanic neighbors should normally erode a language's original identity. In Uralic, the opposite happened. The lexical surface bent freely to new trade partners, while the morphological engine underneath stayed stubbornly conservative and even grew more elaborate after the branches split.
+  </p>
+
+  <p>
+    Proto-Uralic itself is reconstructed with a lean core of roughly six grammatical cases: nominative, genitive, accusative, plus three primary spatial cases marking static location (locative <code>*-na</code>), motion away (ablative <code>*-ta</code>), and motion toward (lative <code>*-k</code> / <code>*-n</code>). Over the next three thousand years, independent branches ran the exact same grammaticalization loop. Free-standing spatial postpositions fused onto the ends of nouns as transparent agglutinative suffixes, turning a modest six-case system into a 15-case grid in modern Finnish and an 18-plus-case system in modern Hungarian.
+  </p>
+
+  <figure>
+    <div class="figure-flat">
+      <div class="chart-title">Grammatical Case Expansion Across Uralic Branches</div>
+      <div class="chart-sub">Independent postposition-to-suffix grammaticalization from a ~6-case Proto-Uralic core · Sources: <a href="https://journal.fi/fuf/article/download/114328/67493" target="_blank" rel="noopener">Finnisch-Ugrische Forschungen</a>, <a href="https://www.britannica.com/topic/Finno-Ugric-languages" target="_blank" rel="noopener">Britannica</a></div>
+      <svg class="chart-svg" viewBox="0 0 680 185" role="img" aria-label="Bar chart comparing grammatical case counts from Proto-Uralic through Estonian, Finnish, and Hungarian">
+        <!-- Proto-Uralic -->
+        <text x="8" y="32" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">Proto-Uralic (recon.)</text>
+        <rect x="195" y="20" width="120" height="16" rx="3" fill="var(--c-text-3)" opacity="0.55"/>
+        <text x="323" y="33" fill="var(--c-text-2)" font-family="ui-monospace, monospace" font-size="11.5">~6 core cases</text>
+
+        <!-- Estonian -->
+        <text x="8" y="72" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600">Estonian (Finnic)</text>
+        <rect x="195" y="60" width="280" height="16" rx="3" fill="var(--c-brand-1)" opacity="0.75"/>
+        <text x="483" y="73" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5">14 cases</text>
+
+        <!-- Finnish -->
+        <text x="8" y="112" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">Finnish (Finnic)</text>
+        <rect x="195" y="100" width="300" height="16" rx="3" fill="var(--c-brand-1)"/>
+        <text x="503" y="113" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">15 cases (3x2 spatial grid)</text>
+
+        <!-- Hungarian -->
+        <text x="8" y="152" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">Hungarian (Ugric)</text>
+        <rect x="195" y="140" width="360" height="16" rx="3" fill="var(--c-indigo-2)"/>
+        <text x="563" y="153" fill="var(--c-text-1)" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">18+ cases</text>
+      </svg>
+    </div>
+    <figcaption>
+      Hungarian and Finnish built their massive local case inventories independently after splitting, yet converged on the same three-way spatial logic (in/at, into/onto, out of/off of).
+    </figcaption>
+  </figure>
+
+  <p>
+    Why did two branches separated by two thousand kilometers and completely different histories converge on the exact same spatial architecture? Part of the answer is mechanical. In a suffix-stacking language with vowel harmony, where suffix vowels shift front or back to match the stem, long strings of bound morphemes stay perceptually glued to a single word boundary. Compare Finnish <em>talo-ssa</em> ("in the house") and <em>talo-sta</em> ("out of the house") against Hungarian <em>haz-ban</em> ("in the house") and <em>haz-bol</em> ("out of the house"). Different suffixes, same three-axis spatial blueprint.
+  </p>
+
+  <p>
+    That morphological design makes a language unusually portable. You can drop a Uralic-speaking community into Arctic reindeer tundra (Sami), coastal Baltic agriculture (Estonian and Finnish), or mounted steppe warfare on the Danube plain (Hungarian). They will swap out half their nouns for local ecological terms and neighbor loans within five centuries, yet they keep encoding space, motion, and possession through the same transparent suffix slots.
+  </p>
+
+  <h2 id="literacy">5. Late Literacy and Why the Branches Survived</h2>
+
+  <p>
+    Returning to where this essay started: Uralic speakers did eventually enter the written record, just late and in fragments. The oldest surviving Finnic text is <strong>Novgorod Birch Bark Letter #292</strong> from the early 13th century, a three-line Karelian lightning charm scratched onto tree bark in Cyrillic letters. Hungarian enters prose around 1192 with the <em>Funeral Sermon and Prayer</em> (<em>Halotti beszed</em>), alongside its indigenous runic-style <em>Rovasiras</em> script. Far to the northeast, missionary Stephen of Perm invented the 24-letter <em>Abur</em> alphabet in 1372 specifically to write Old Permic (Komi).
+  </p>
+
+  <p>
+    By the time those scripts appeared, the real historical work was already finished. Three nations in modern Europe (Finland, Estonia, and Hungary) sit as non-Indo-European islands surrounded by Germanic, Slavic, and Romance speakers, while dozens of smaller Uralic languages survive across northern Russia and Scandinavia. Their endurance proves that linguistic longevity does not require an early empire or a prestige writing system. A mobile riverine trade network got the proto-language moving after 2200 BCE, and a modular, spatially exact grammar kept its structure recognizable long after the rivers froze over and the empires around it changed hands.
+  </p>
+
+  <h2 id="references">References</h2>
+  <ol class="sources-list">
+    <li id="src-1"><a href="https://www.britannica.com/topic/Finno-Ugric-languages" target="_blank" rel="noopener">Encyclopaedia Britannica: Finno-Ugric Languages</a> - Branch classification, geographic distribution, case inventories, and Indo-Iranian/Baltic contact layers.</li>
+    <li id="src-2">Hakkinen, Jaakko (2009). "Kantauralin ajoitus ja paikannus: perustelut puntarissa" [Dating and locating Proto-Uralic]. <em>Journal de la Societe Finno-Ougrienne</em> 92: 9-56. See overview via <a href="https://en.wikipedia.org/wiki/Proto-Uralic_homeland" target="_blank" rel="noopener">Proto-Uralic Homeland Scholarship</a>.</li>
+    <li id="src-3">Janhunen, Juha (2009). "Proto-Uralic: What, where, and when?" In <em>The Quasquicentennial of the Finno-Ugrian Society</em>, <a href="https://edition.fi/suomalaisugrilainenseura/catalog/download/sust258/258/8102?inline=1" target="_blank" rel="noopener">Memoires de la Societe Finno-Ougrienne 258</a>.</li>
+    <li id="src-4">Grunthal, Riho, Volker Heyd, Sampsa Holopainen, Juha Janhunen, Olesya Khanina, Matti Miestamo, Johanna Nichols, Janne Saarikivi, &amp; Kaius Sinnemaki (2022). "Drastic demographic events triggered the Uralic spread." <em>Diachronica</em> 39(4): 490-524. <a href="https://www.jbe-platform.com/content/journals/10.1075/dia.20038.gru" target="_blank" rel="noopener">Publisher DOI</a> · <a href="https://helda.helsinki.fi/bitstreams/db28f6e1-124b-4932-a8f3-b02eb9942c4a/download" target="_blank" rel="noopener">University of Helsinki Open PDF</a>.</li>
+    <li id="src-5">Zeng, Tian Chen, et al. (2025). Ancient DNA and the Seima-Turbino metallurgical horizon in northern Eurasia. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12342343/" target="_blank" rel="noopener">PubMed Central (PMC12342343)</a>.</li>
+    <li id="src-6">Saarikivi, Janne (2022). "The divergence of Proto-Uralic and its offspring." Synthesis in <a href="https://www.annualreviews.org/doi/pdf/10.1146/annurev-linguistics-011619-030405" target="_blank" rel="noopener">Annual Review of Linguistics</a>.</li>
+    <li id="src-7">Kallio, Petri (2006 / 2015). Stratigraphy of Indo-European, Baltic, and Germanic loanwords in Proto-Finnic. <a href="https://edition.fi/suomalaisugrilainenseura/catalog/download/sust258/258/8102?inline=1" target="_blank" rel="noopener">Societe Finno-Ougrienne Proceedings</a>.</li>
+    <li id="src-8">Typological evolution of Uralic agglutination, case systems, and vowel harmony. <a href="https://journal.fi/fuf/article/download/114328/67493" target="_blank" rel="noopener">Finnisch-Ugrische Forschungen (Journal.fi)</a>.</li>
+    <li id="src-9">Map data: <a href="https://commons.wikimedia.org/wiki/File:Uralic_languages_at_early_20th_century.png" target="_blank" rel="noopener">Wikimedia Commons - Uralic languages at early 20th century</a>.</li>
+  </ol>
+</main>
+
+<div class="post-meta-bar">
+  <div>December 2026 · <a href="linguistics.html">← all linguistics papers</a></div>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <div>© 2026 Michael</div>
+    <div style="font-family: Tahoma, sans-serif">
+      <span style="font-size: 8px" title="Page generation time">
+        0.007 sec,
+      </span>
+      <span style="font-size: 8px" title="Unique page views">
+        #2
+      </span>
+    </div>
+  </div>
+</footer>
+
+<svg style="display: none" aria-hidden="true" focusable="false">
+  <symbol id="sun" viewBox="0 0 24 24">
+    <path d="M12,18c-3.3,0-6-2.7-6-6s2.7-6,6-6s6,2.7,6,6S15.3,18,12,18zM12,8c-2.2,0-4,1.8-4,4c0,2.2,1.8,4,4,4c2.2,0,4-1.8,4-4C16,9.8,14.2,8,12,8z"></path>
+    <path d="M12,4c-0.6,0-1-0.4-1-1V1c0-0.6,0.4-1,1-1s1,0.4,1,1v2C13,3.6,12.6,4,12,4z"></path>
+    <path d="M12,24c-0.6,0-1-0.4-1-1v-2c0-0.6,0.4-1,1-1s1,0.4,1,1v2C13,23.6,12.6,24,12,24z"></path>
+    <path d="M5.6,6.6c-0.3,0-0.5-0.1-0.7-0.3L3.5,4.9c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l1.4,1.4c0.4,0.4,0.4,1,0,1.4C6.2,6.5,5.9,6.6,5.6,6.6z"></path>
+    <path d="M19.8,20.8c-0.3,0-0.5-0.1-0.7-0.3l-1.4-1.4c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l1.4,1.4c0.4,0.4,0.4,1,0,1.4C20.3,20.7,20,20.8,19.8,20.8z"></path>
+    <path d="M3,13H1c-0.6,0-1-0.4-1-1s0.4-1,1-1h2c0.6,0,1,0.4,1,1S3.6,13,3,13z"></path>
+    <path d="M23,13h-2c-0.6,0-1-0.4-1-1s0.4-1,1-1h2c0.6,0,1,0.4,1,1S23.6,13,23,13z"></path>
+    <path d="M4.2,20.8c-0.3,0-0.5-0.1-0.7-0.3c-0.4-0.4-0.4-1,0-1.4l1.4-1.4c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-1.4,1.4C4.7,20.7,4.5,20.8,4.2,20.8z"></path>
+    <path d="M18.4,6.6c-0.3,0-0.5-0.1-0.7-0.3c-0.4-0.4-0.4-1,0-1.4l1.4-1.4c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-1.4,1.4C18.9,6.5,18.6,6.6,18.4,6.6z"></path>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 24 24">
+    <path d="M12.1,22c-0.3,0-0.6,0-0.9,0c-5.5-0.5-9.5-5.4-9-10.9c0.4-4.8,4.2-8.6,9-9c0.4,0,0.8,0.2,1,0.5c0.2,0.3,0.2,0.8-0.1,1.1c-2,2.7-1.4,6.4,1.3,8.4c2.1,1.6,5,1.6,7.1,0c0.3-0.2,0.7-0.3,1.1-0.1c0.3,0.2,0.5,0.6,0.5,1c-0.2,2.7-1.5,5.1-3.6,6.8C16.6,21.2,14.4,22,12.1,22zM9.3,4.4c-2.9,1-5,3.6-5.2,6.8c-0.4,4.4,2.8,8.3,7.2,8.7c2.1,0.2,4.2-0.4,5.8-1.8c1.1-0.9,1.9-2.1,2.4-3.4c-2.5,0.9-5.3,0.5-7.5-1.1C9.2,11.4,8.1,7.7,9.3,4.4z"></path>
+  </symbol>
+  <symbol id="github" viewBox="0 0 24 24">
+    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+  </symbol>
+  <symbol id="menu" viewBox="0 0 24 24">
+    <path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path>
+  </symbol>
+</svg>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
