@@ -1,3 +1,3 @@
 My personal site
 
-Check it out at vert.study!
+Check it out at [vert.study](vert.study)!
